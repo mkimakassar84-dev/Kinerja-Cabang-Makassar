@@ -2356,6 +2356,7 @@ function renderZonaSection(m) {
       <div id="custUnikDrillPanel" class="drill-panel hidden">
         <h4 class="sub-heading" id="custUnikDrillTitle"></h4>
         <table class="data-table" id="tblCustUnikDrill"></table>
+        <div class="pagination" id="pagCustUnikDrill"></div>
       </div>
     </div>
 
@@ -2494,6 +2495,10 @@ function renderZonaCustUnikChart(custTrend, mode, tx2026) {
   document.getElementById('custUnikDrillPanel').classList.add('hidden');
 }
 
+let custUnikDrillRows = [];
+let custUnikDrillPage = 1;
+const CUST_UNIK_DRILL_PAGE_SIZE = 15;
+
 function showZonaCustUnikDrilldown(tx2026, mode, index) {
   const panel = document.getElementById('custUnikDrillPanel');
   let monthIdxs, periodLabel;
@@ -2515,17 +2520,31 @@ function showZonaCustUnikDrilldown(tx2026, mode, index) {
     if (t.noInvoice) byWilayah[key].invoiceSet.add(t.noInvoice);
     byWilayah[key].totalSales += t.amount || 0;
   });
-  const rows = Object.values(byWilayah)
+  custUnikDrillRows = Object.values(byWilayah)
     .map(w => ({ nama: w.nama, customerUnik: w.customerSet.size, invoiceUnik: w.invoiceSet.size, totalSales: w.totalSales }))
     .sort((a, b) => b.customerUnik - a.customerUnik);
+  custUnikDrillPage = 1;
 
   panel.classList.remove('hidden');
-  document.getElementById('custUnikDrillTitle').textContent = `Customer Unik per Wilayah — ${periodLabel} 2026 (${fmtNum(rows.length)} wilayah)`;
+  document.getElementById('custUnikDrillTitle').textContent = `Customer Unik per Wilayah — ${periodLabel} 2026 (${fmtNum(custUnikDrillRows.length)} wilayah)`;
+  renderZonaCustUnikDrillTable();
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderZonaCustUnikDrillTable() {
+  const PAGE = CUST_UNIK_DRILL_PAGE_SIZE;
+  const rows = custUnikDrillRows;
+  const totalPages = Math.max(1, Math.ceil(rows.length / PAGE));
+  if (custUnikDrillPage > totalPages) custUnikDrillPage = totalPages;
+  const shown = rows.slice((custUnikDrillPage - 1) * PAGE, custUnikDrillPage * PAGE);
+
   document.getElementById('tblCustUnikDrill').innerHTML = `
     <thead><tr><th>Kabupaten/Kota</th><th>Customer Unik</th><th>Invoice Unik</th><th>Total Sales</th></tr></thead>
-    <tbody>${rows.length ? rows.map(w => `<tr><td>${escapeHtml(w.nama)}</td><td>${fmtNum(w.customerUnik)}</td><td>${fmtNum(w.invoiceUnik)}</td><td>${fmtRupiah(w.totalSales)}</td></tr>`).join('') : '<tr><td colspan="4" class="empty-row">Tidak ada transaksi pada periode ini.</td></tr>'}</tbody>
+    <tbody>${shown.length ? shown.map(w => `<tr><td>${escapeHtml(w.nama)}</td><td>${fmtNum(w.customerUnik)}</td><td>${fmtNum(w.invoiceUnik)}</td><td>${fmtRupiah(w.totalSales)}</td></tr>`).join('') : '<tr><td colspan="4" class="empty-row">Tidak ada transaksi pada periode ini.</td></tr>'}</tbody>
   `;
-  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  const pagHtml = makePagBtns('pagCustUnikDrill', custUnikDrillPage, totalPages, p => { custUnikDrillPage = p; renderZonaCustUnikDrillTable(); });
+  document.getElementById('pagCustUnikDrill').innerHTML = pagHtml;
+  attachPagBtns('pagCustUnikDrill', p => { custUnikDrillPage = p; renderZonaCustUnikDrillTable(); });
 }
 
 function renderCoverageChart(z, mode) {
