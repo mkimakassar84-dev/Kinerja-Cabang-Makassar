@@ -2285,6 +2285,7 @@ function renderRatioTable(ratio, mode) {
    SECTION 04 — PERFORMA & ZONA WILAYAH KABUPATEN/KOTA
    ========================================================================== */
 let zonaCoverageMode = 'bulanan';
+let zonaCustUnikMode = 'bulanan';
 let zonaFilter = 'semua'; // semua | hijau | kuning | merah
 let wilayahSearch = '';
 let wilayahTablePage = 1;
@@ -2292,6 +2293,7 @@ const WILAYAH_PAGE_SIZE = 15;
 
 function renderZonaSection(m) {
   const z = m.zonaWilayah;
+  const custTrend = m.customerUnikTrend;
   const grandTotalSales = m.invoiceCustomerSummary.totalSales;
   const wilayahMonthlyAgg = buildMonthlyAggByKey(m.transactions, t => t.lokasi);
 
@@ -2338,6 +2340,18 @@ function renderZonaSection(m) {
         <h4 class="sub-heading" id="coverageDrillTitle"></h4>
         <div class="chip-list" id="coverageDrillList"></div>
       </div>
+    </div>
+
+    <div class="panel">
+      <h3>Customer Unik by Transaksi</h3>
+      <div class="panel-head">
+        <p class="panel-note">Jumlah customer unik (seluruh wilayah) yang bertransaksi pada periode tersebut.</p>
+        <div class="toggle-group" id="zonaCustUnikToggle">
+          <button class="toggle-btn active" data-mode="bulanan">Per Bulan</button>
+          <button class="toggle-btn" data-mode="kuartal">Per Kuartal</button>
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="chartZonaCustUnik"></canvas></div>
     </div>
 
     <div class="panel">
@@ -2413,6 +2427,7 @@ function renderZonaSection(m) {
   document.getElementById('s4').innerHTML = html;
 
   renderCoverageChart(z, zonaCoverageMode);
+  renderZonaCustUnikChart(custTrend, zonaCustUnikMode);
   renderZonaDistChart(z);
   renderTop10WilayahChart(z);
   renderIndonesiaMap(z);
@@ -2424,6 +2439,15 @@ function renderZonaSection(m) {
       btn.classList.add('active');
       zonaCoverageMode = btn.dataset.mode;
       renderCoverageChart(z, zonaCoverageMode);
+    });
+  });
+
+  document.querySelectorAll('#zonaCustUnikToggle .toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#zonaCustUnikToggle .toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      zonaCustUnikMode = btn.dataset.mode;
+      renderZonaCustUnikChart(custTrend, zonaCustUnikMode);
     });
   });
 
@@ -2446,6 +2470,21 @@ function renderZonaSection(m) {
       renderWilayahTable(z, zonaFilter, grandTotalSales, wilayahMonthlyAgg);
     });
   }
+}
+
+function renderZonaCustUnikChart(custTrend, mode) {
+  const data = mode === 'bulanan'
+    ? custTrend.perBulan.map(x => ({ label: MONTH_NAMES_SHORT_ID[x.monthIdx], ...x }))
+    : custTrend.perKuartal;
+  makeChart('chartZonaCustUnik', {
+    type: 'bar',
+    data: { labels: data.map(x => x.label), datasets: [{ label: 'Customer Unik', data: data.map(x => x.customerUnik), backgroundColor: PALETTE.terra, borderRadius: 4 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => fmtNum(ctx.parsed.y) + ' customer' } } },
+      scales: { y: { beginAtZero: true, grid: { color: '#eae3d6' } }, x: { grid: { display: false } } },
+    },
+  });
 }
 
 function renderCoverageChart(z, mode) {
@@ -3802,9 +3841,11 @@ function renderARTable(ar) {
    SECTION 09 — FREKUENSI CUSTOMER
    ========================================================================== */
 let custFreqMetric = 'frequency'; // frequency | sales
+let custFreqUnikMode = 'bulanan';
 
 function renderCustFreqSection(m) {
   const cf = m.customerFrequency;
+  const custTrend = m.customerUnikTrend;
 
   const html = `
     <div class="section-head">
@@ -3831,6 +3872,18 @@ function renderCustFreqSection(m) {
         <div class="kpi-value">${fmtNum(cf.churnedCustomers.length)}</div>
         <div class="kpi-sub">Sejak pembelian terakhir</div>
       </div>
+    </div>
+
+    <div class="panel">
+      <h3>Customer Unik per Bulan</h3>
+      <div class="panel-head">
+        <p class="panel-note">Jumlah customer unik yang bertransaksi pada periode tersebut.</p>
+        <div class="toggle-group" id="custFreqUnikToggle">
+          <button class="toggle-btn active" data-mode="bulanan">Per Bulan</button>
+          <button class="toggle-btn" data-mode="kuartal">Per Kuartal</button>
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="chartCustFreqUnik"></canvas></div>
     </div>
 
     <div class="panel">
@@ -3882,9 +3935,19 @@ function renderCustFreqSection(m) {
   `;
   document.getElementById('s9').innerHTML = html;
 
+  renderCustFreqUnikChart(custTrend, custFreqUnikMode);
   renderFreqDistCharts(cf.frequencyDistribution);
   renderTop10CustomerChart(cf, custFreqMetric);
   renderChurnedTable(cf);
+
+  document.querySelectorAll('#custFreqUnikToggle .toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#custFreqUnikToggle .toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      custFreqUnikMode = btn.dataset.mode;
+      renderCustFreqUnikChart(custTrend, custFreqUnikMode);
+    });
+  });
 
   document.querySelectorAll('#custFreqMetricToggle .toggle-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -3914,6 +3977,21 @@ function renderCustFreqSection(m) {
       renderChurnedTable(cf);
     });
   }
+}
+
+function renderCustFreqUnikChart(custTrend, mode) {
+  const data = mode === 'bulanan'
+    ? custTrend.perBulan.map(x => ({ label: MONTH_NAMES_SHORT_ID[x.monthIdx], ...x }))
+    : custTrend.perKuartal;
+  makeChart('chartCustFreqUnik', {
+    type: 'bar',
+    data: { labels: data.map(x => x.label), datasets: [{ label: 'Customer Unik', data: data.map(x => x.customerUnik), backgroundColor: PALETTE.terra, borderRadius: 4 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => fmtNum(ctx.parsed.y) + ' customer' } } },
+      scales: { y: { beginAtZero: true, grid: { color: '#eae3d6' } }, x: { grid: { display: false } } },
+    },
+  });
 }
 
 function renderFreqDistCharts(dist) {

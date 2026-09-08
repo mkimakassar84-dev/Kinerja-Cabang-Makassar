@@ -918,6 +918,31 @@ function buildCustomerFrequency(transactions, asOfDate = TODAY) {
   };
 }
 
+// Jumlah CUSTOMER UNIK (bukan invoice) yang bertransaksi per bulan/kuartal —
+// dipakai Section 05 (Performa Wilayah, seluruh wilayah) dan Section 10
+// (Frekuensi Customer). Satu customer yang beli di beberapa bulan dihitung
+// unik di TIAP bulan tersebut (bukan cuma sekali di bulan pertama), karena
+// yang diukur adalah "berapa customer aktif bulan ini", bukan customer baru.
+function buildCustomerUnikTrend(transactions) {
+  const tx2026 = filterYear(transactions, CURRENT_YEAR);
+  const perBulan = MONTH_NAMES_ID.map((label, idx) => {
+    const custSet = new Set();
+    tx2026.forEach(t => {
+      if (t.customer && t.orderDate && t.orderDate.getMonth() === idx) custSet.add(t.customer);
+    });
+    return { monthIdx: idx, label, customerUnik: custSet.size };
+  });
+  const perKuartal = [1, 2, 3, 4].map(q => {
+    const monthIdxs = [0,1,2,3,4,5,6,7,8,9,10,11].filter(mi => QUARTER_OF_MONTH[mi] === q);
+    const custSet = new Set();
+    tx2026.forEach(t => {
+      if (t.customer && t.orderDate && monthIdxs.includes(t.orderDate.getMonth())) custSet.add(t.customer);
+    });
+    return { quarter: q, label: `Kuartal ${q}`, customerUnik: custSet.size };
+  });
+  return { perBulan, perKuartal };
+}
+
 /* ==========================================================================
    POIN 10 — TREN KABEL FIBER OPTIC 1-CORE (5 kode tertentu), by company
    ========================================================================== */
@@ -1432,6 +1457,7 @@ function computeAllMetrics(sheetData) {
   const delivery = buildDelivery(transactions);
   const ar = buildAR(arRows, invoiceCustomerSummary.totalSales);
   const customerFrequency = buildCustomerFrequency(transactions);
+  const customerUnikTrend = buildCustomerUnikTrend(transactions);
   const fiberOptic1Core = buildFiberOptic1Core(transactions);
   const invoiceTargetKpi = buildInvoiceTargetFromKpiSheet(kpiRows);
   const kpiPersonel = computeKpiPersonelMetrics(
@@ -1442,7 +1468,7 @@ function computeAllMetrics(sheetData) {
   return {
     transactions, salesTrend, revTrend, revAllNormalized, invoiceCustomerSummary, yoyComparison,
     salesByCompany, revenueByCompany, salesToRevenueRatio, zonaWilayah,
-    topProducts, stock, poGudang, delivery, ar, customerFrequency, fiberOptic1Core, invoiceTargetKpi,
+    topProducts, stock, poGudang, delivery, ar, customerFrequency, customerUnikTrend, fiberOptic1Core, invoiceTargetKpi,
     kpiPersonel,
     generatedAt: new Date(),
   };
