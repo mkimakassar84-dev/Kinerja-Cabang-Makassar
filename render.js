@@ -3681,6 +3681,13 @@ function renderARSection(m) {
       <h3>Daftar Piutang Belum Lunas (diurutkan dari Aging tertinggi)</h3>
       <p class="panel-note" id="arTableNote"></p>
       <div class="panel-head daily-perf-controls" style="margin-bottom:12px;">
+        <div class="filter-field">
+          <label for="arMonthFilter">Sejak Bulan</label>
+          <select id="arMonthFilter" class="select-input">
+            <option value="semua" ${arMonthFilter === 'semua' ? 'selected' : ''}>Semua Bulan</option>
+            ${MONTH_NAMES_ID.map((mo, i) => `<option value="${i}" ${String(i) === String(arMonthFilter) ? 'selected' : ''}>${mo} ${CURRENT_YEAR}</option>`).join('')}
+          </select>
+        </div>
         <div class="filter-field filter-field-grow">
           <label for="arSearch">Cari Customer / No Invoice</label>
           <input type="text" id="arSearch" class="text-input" placeholder="Ketik nama customer atau no invoice&hellip;" />
@@ -3708,6 +3715,14 @@ function renderARSection(m) {
     arSearchEl.value = arSearch;
     arSearchEl.addEventListener('input', (e) => {
       arSearch = e.target.value;
+      renderARTable(ar);
+    });
+  }
+
+  const arMonthFilterEl = document.getElementById('arMonthFilter');
+  if (arMonthFilterEl) {
+    arMonthFilterEl.addEventListener('change', (e) => {
+      arMonthFilter = e.target.value;
       renderARTable(ar);
     });
   }
@@ -3796,6 +3811,7 @@ function renderARByCompanyChart(ar) {
 }
 
 let arSearch = '';
+let arMonthFilter = 'semua';
 
 let arCompanyDrillSelected = null;
 let arCompanyDrillPage = 1;
@@ -3864,14 +3880,26 @@ function renderARTable(ar) {
   let page = 1;
   const parseAgingDays = (aging) => { const m = String(aging).match(/\d+/); return m ? parseInt(m[0], 10) : 0; };
   let belumLunas = ar.items.filter(i => i.sisaSaldo > 0).sort((a, b) => parseAgingDays(b.aging) - parseAgingDays(a.aging));
+
+  // Filter "sejak bulan" — piutang belum lunas dengan tanggal faktur mulai bulan yang dipilih dan seterusnya
+  if (arMonthFilter !== 'semua') {
+    const monthIdx = parseInt(arMonthFilter, 10);
+    belumLunas = belumLunas.filter(i => i.tanggal && i.tanggal.getFullYear() === CURRENT_YEAR && i.tanggal.getMonth() >= monthIdx);
+  }
+
+  // Akumulasi & invoice unik dihitung dari scope bulan yang dipilih (sebelum pencarian diterapkan)
   const invoiceUnikBelumLunas = new Set(belumLunas.map(i => i.noFaktur)).size;
+  const akumulasiSisaSaldo = sum(belumLunas, i => i.sisaSaldo);
 
   const q = arSearch.trim().toUpperCase();
   if (q) belumLunas = belumLunas.filter(i => (i.customer || '').toUpperCase().includes(q) || (i.noFaktur || '').toUpperCase().includes(q));
 
-  // Tampilkan ringkasan invoice unik di panel note
+  // Tampilkan akumulasi piutang & ringkasan invoice unik di panel note
   const noteEl = document.getElementById('arTableNote');
-  if (noteEl) noteEl.innerHTML = `Total <strong>${fmtNum(belumLunas.length)}</strong> baris dari <strong>${fmtNum(invoiceUnikBelumLunas)}</strong> invoice unik belum lunas.`;
+  if (noteEl) {
+    const periodLabel = arMonthFilter === 'semua' ? '' : ` sejak <strong>${MONTH_NAMES_ID[parseInt(arMonthFilter, 10)]} ${CURRENT_YEAR}</strong>`;
+    noteEl.innerHTML = `Akumulasi piutang belum lunas${periodLabel}: <strong>${fmtRupiah(akumulasiSisaSaldo)}</strong>, dari <strong>${fmtNum(invoiceUnikBelumLunas)}</strong> invoice unik (${fmtNum(belumLunas.length)} baris${q ? ' sesuai pencarian' : ''}).`;
+  }
 
   const render = () => {
     const total = belumLunas.length;
