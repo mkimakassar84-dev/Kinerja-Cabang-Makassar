@@ -9,15 +9,15 @@
 <link rel="apple-touch-icon" href="icon-main-apple-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f3f7ff; --ink:#0b1b3a; --soft:#4a5f86; --mute:#8093b5;
   --cyan:#0a6cff; --mag:#d6288f; --vio:#6d4aff; --lime:#6cbf0a; --amb:#d98200; --red:#e5384f; --grn:#0aa874;
   --line:rgba(30,80,200,.2); --card:rgba(255,255,255,.9);
-  --disp:'Orbitron','Segoe UI',system-ui,sans-serif;
-  --body:'Rajdhani','Segoe UI',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --disp:'Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif;
+  --body:'Inter','Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
   --top:52px; --bot:68px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,7 +47,7 @@ a{color:var(--cyan)}
 /* ---------- HUD ---------- */
 .hud-top,.hud-bot{position:fixed;left:0;right:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 clamp(12px,2.4vw,32px)}
 .hud-top{top:0;height:var(--top);background:linear-gradient(to bottom,rgba(255,255,255,.96),rgba(255,255,255,0))}
-.brand{font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.2em;color:var(--cyan);white-space:nowrap}
+.brand{font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--cyan);white-space:nowrap}
 .brand b{color:var(--mag);font-weight:700}
 .sp{flex:1}
 .live{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--soft);white-space:nowrap}
@@ -87,9 +87,9 @@ a{color:var(--cyan)}
 
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
 .eyebrow i{color:var(--mag);font-style:normal;margin-right:6px}
-.h2{font-family:var(--disp);font-weight:900;font-size:clamp(1.45rem,3.4vw,2.7rem);line-height:1.1;letter-spacing:.02em;
+.h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.45rem,3.2vw,2.5rem);line-height:1.12;letter-spacing:-.015em;
   background:linear-gradient(95deg,#0b1b3a 0%,#0a4fd0 55%,#6d4aff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:clamp(1rem,1.5vw,1.28rem);color:var(--soft);max-width:880px;line-height:1.35}
+.lede{font-size:clamp(.98rem,1.4vw,1.18rem);color:var(--soft);max-width:880px;line-height:1.35}
 .lede b{color:var(--ink)}
 
 /* ---------- Komponen ---------- */
@@ -110,11 +110,14 @@ a{color:var(--cyan)}
 .g12{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
 @media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g21,.g12{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.g4{grid-template-columns:minmax(0,1fr)}}
 .kl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.kv{font-family:var(--disp);font-weight:700;font-size:clamp(1.15rem,2.4vw,2.05rem);margin:6px 0 2px;color:var(--ink);white-space:nowrap}
+.kv{font-family:var(--disp);font-weight:700;font-size:clamp(1.15rem,2.3vw,1.9rem);margin:6px 0 2px;color:var(--ink);white-space:nowrap;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kv .dl{font-size:inherit;padding:2px 12px}
+.dbody{display:flex;flex-direction:column;gap:clamp(10px,1.7vh,20px)}
 .kv.sm{font-size:clamp(1rem,1.8vw,1.5rem)}
 .kv.mg{color:var(--mag)}
-.ks{font-size:14px;color:var(--soft)}
+.ks{font-size:13px;color:var(--soft);line-height:1.4}
 .dl{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid}
 .dl.up{color:var(--grn);border-color:rgba(10,168,116,.45);background:rgba(10,168,116,.08)}
 .dl.dn{color:var(--red);border-color:rgba(229,56,79,.45);background:rgba(229,56,79,.07)}
@@ -128,14 +131,14 @@ a{color:var(--cyan)}
 .tg button{border:0;background:none;padding:5px 12px;border-radius:7px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--soft);transition:.2s}
 .tg button:hover{color:var(--ink)}
 .tg button.on{background:linear-gradient(135deg,#0a6cff,#6d4aff);color:#fff;box-shadow:0 4px 12px rgba(10,108,255,.3)}
-.bar-row{display:grid;grid-template-columns:minmax(90px,1.7fr) 2fr auto;gap:10px;align-items:center;font-size:15px;padding:5px 0}
+.bar-row{display:grid;grid-template-columns:minmax(90px,1.7fr) 2fr auto;gap:10px;align-items:center;font-size:14px;padding:5px 0}
 .bar-row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar-row .tr{height:9px;border-radius:5px;background:rgba(30,80,200,.1);overflow:hidden}
 .bar-row .tr i{display:block;height:100%;border-radius:5px;width:0;background:linear-gradient(90deg,#0a6cff,#6d4aff);transition:width 1.2s cubic-bezier(.2,.7,.2,1) .5s}
 .slide.active .bar-row .tr i{width:var(--w)}
 .bar-row .vl{font-family:var(--mono);font-size:12px;color:var(--cyan);text-align:right;white-space:nowrap}
 .list{display:flex;flex-direction:column;gap:8px;list-style:none}
-.list li{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0;border-bottom:1px dashed rgba(30,80,200,.2)}
+.list li{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:6px 0;border-bottom:1px dashed rgba(30,80,200,.2)}
 .list li:last-child{border-bottom:0}
 .list li b{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--cyan);white-space:nowrap}
 .ring{--p:0;--c:var(--cyan);width:min(200px,46vw);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;flex:none;
@@ -144,13 +147,13 @@ a{color:var(--cyan)}
 .ring.mg{--c:var(--mag)}
 .ring.gr{--c:var(--grn);filter:drop-shadow(0 6px 14px rgba(10,168,116,.3))}
 .ring .rin{position:relative;text-align:center;line-height:1.1}
-.ring .rin b{display:block;font-family:var(--disp);font-size:clamp(1.2rem,2.6vw,1.9rem);color:var(--ink)}
+.ring .rin b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(1.2rem,2.5vw,1.8rem);color:var(--ink);letter-spacing:-.02em}
 .ring .rin small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--soft);text-transform:uppercase}
 .row{display:flex;gap:clamp(10px,1.6vw,22px);align-items:center;flex-wrap:wrap}
 .row.c{justify-content:center}
 .insights{display:flex;flex-direction:column;gap:10px;counter-reset:ins}
 .insights li{list-style:none;display:flex;gap:14px;align-items:flex-start;font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.3;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(20,60,160,.06)}
-.insights li::before{counter-increment:ins;content:counter(ins,decimal-leading-zero);font-family:var(--disp);font-weight:700;font-size:15px;color:var(--mag);padding-top:2px}
+.insights li::before{counter-increment:ins;content:counter(ins,decimal-leading-zero);font-family:var(--mono);font-weight:600;font-size:13px;color:var(--mag);padding-top:2px}
 .insights li b{color:var(--cyan)}
 .av{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan);box-shadow:0 3px 10px rgba(10,108,255,.3);flex:none;background:#fff}
 .av.ph{display:grid;place-items:center;font-family:var(--disp);font-weight:700;color:var(--cyan)}
@@ -160,7 +163,7 @@ a{color:var(--cyan)}
 .rank-row .no{font-family:var(--disp);font-weight:700;color:var(--mag);font-size:15px}
 .rank-row .nm{font-weight:700;font-size:16px;letter-spacing:.04em}
 .rank-row .mt{font-family:var(--mono);font-size:11px;color:var(--soft)}
-.rank-row .sc{font-family:var(--disp);font-weight:700;font-size:20px;color:var(--ink);text-align:right}
+.rank-row .sc{font-family:var(--disp);font-weight:800;font-size:20px;color:var(--ink);text-align:right}
 .rank-row .tr{height:6px;border-radius:4px;background:rgba(30,80,200,.1);overflow:hidden;margin:5px 0 3px}
 .rank-row .tr i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--mag),var(--vio),var(--cyan));transition:width 1.1s cubic-bezier(.2,.7,.2,1) .4s}
 .slide.active .rank-row .tr i{width:var(--w)}
@@ -189,7 +192,7 @@ a{color:var(--cyan)}
 .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
 
 /* ---------- Cover ---------- */
-.cover h1{font-family:var(--disp);font-weight:900;line-height:1.02;letter-spacing:.04em;font-size:clamp(2rem,7.4vw,6rem);position:relative;color:var(--ink)}
+.cover h1{font-family:var(--disp);font-weight:800;line-height:1.04;letter-spacing:-.03em;font-size:clamp(2rem,6.6vw,5.4rem);position:relative;color:var(--ink)}
 .cover h1.grad{background:linear-gradient(95deg,#0a6cff,#6d4aff 55%,#d6288f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none;opacity:0}
 .slide.active .glitch::before{color:var(--cyan);animation:gl1 5s infinite steps(1) 1.2s}
@@ -233,7 +236,6 @@ a{color:var(--cyan)}
   .clock,.live span.t{display:none}
   .btn{width:34px;height:34px}
   .now{display:none}
-  .kv{white-space:normal}
   .brand{font-size:10px;letter-spacing:.14em}
 }
 @media(prefers-reduced-motion:reduce){
@@ -299,14 +301,8 @@ const NF = new Intl.NumberFormat('id-ID');
 const fInt = n => NF.format(Math.round(n || 0));
 const fDec = (n, d = 1) => (n || 0).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
 const fPct = (n, d = 1) => fDec(n, d) + '%';
-function fRp(n) {
-  const a = Math.abs(n || 0), s = n < 0 ? '-' : '';
-  if (a >= 1e12) return s + 'Rp' + fDec(a / 1e12, 2) + ' T';
-  if (a >= 1e9) return s + 'Rp' + fDec(a / 1e9, 2) + ' M';
-  if (a >= 1e6) return s + 'Rp' + fDec(a / 1e6, 1) + ' jt';
-  return s + 'Rp' + fInt(a);
-}
-const axRp = v => { const a = Math.abs(v); if (a >= 1e9) return fDec(v / 1e9, a >= 1e10 ? 0 : 1) + ' M'; if (a >= 1e6) return fInt(v / 1e6) + ' jt'; return fInt(v); };
+function fRp(n) { const v = Math.round(n || 0); return (v < 0 ? '-' : '') + 'Rp' + NF.format(Math.abs(v)); }   // Rupiah penuh, tidak disingkat
+const axRp = v => NF.format(Math.round(v));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const dlt = v => { const c = Math.abs(v) < 0.05 ? 'nt' : v > 0 ? 'up' : 'dn'; return `<span class="dl ${c}">${v > 0 ? '▲' : v < 0 ? '▼' : '■'} ${fDec(Math.abs(v), 1)}%</span>`; };
 
@@ -326,7 +322,7 @@ function countUp(el, delay = 250) {
     if (!el.isConnected) return;
     const t = Math.max(0, (now - t0) / dur);
     el.textContent = f(to * ease(t));
-    if (t < 1) requestAnimationFrame(tick);
+    if (t < 1) requestAnimationFrame(tick); else { const k = el.closest('.kv'); if (k) fitOne(k); }
   })(performance.now());
 }
 function animRing(ring, to, delay = 250) {
@@ -343,9 +339,9 @@ function animRing(ring, to, delay = 250) {
 
 /* ---------- Chart.js: tema neon ---------- */
 Chart.defaults.color = '#4a5f86';
-Chart.defaults.font.family = "'Rajdhani','Segoe UI',system-ui,sans-serif";
-Chart.defaults.font.size = 13;
-Chart.defaults.font.weight = 600;
+Chart.defaults.font.family = "'Inter','Segoe UI',system-ui,sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.font.weight = 500;
 Chart.defaults.borderColor = 'rgba(30,80,200,.12)';
 Chart.defaults.responsive = true;
 Chart.defaults.maintainAspectRatio = false;
@@ -355,14 +351,14 @@ Chart.defaults.animations.colors = false;   // warna gradient tidak perlu di-int
 Object.assign(Chart.defaults.plugins.legend.labels, { usePointStyle: true, boxWidth: 8, boxHeight: 8, padding: 14 });
 Object.assign(Chart.defaults.plugins.tooltip, {
   backgroundColor: 'rgba(11,27,58,.95)', borderColor: 'rgba(10,108,255,.6)', borderWidth: 1, padding: 11, cornerRadius: 8,
-  titleFont: { family: "'JetBrains Mono',monospace", size: 11, weight: 600 }, bodyFont: { size: 14, weight: 600 }, displayColors: true,
+  titleFont: { family: "'IBM Plex Mono',monospace", size: 11, weight: 600 }, bodyFont: { size: 14, weight: 600 }, displayColors: true,
 });
 Chart.register({
   id: 'valueLabels',
   afterDatasetsDraw(ch, _a, o) {
     if (!o || !o.fmt) return;
     const ds = o.ds || 0, meta = ch.getDatasetMeta(ds), horiz = ch.options.indexAxis === 'y', { ctx } = ch;
-    ctx.save(); ctx.fillStyle = '#0b1b3a'; ctx.font = "600 12px 'Rajdhani',sans-serif";
+    ctx.save(); ctx.fillStyle = '#0b1b3a'; ctx.font = "600 11px 'Inter',sans-serif";
     meta.data.forEach((b, i) => {
       const v = ch.data.datasets[ds].data[i]; if (v == null || v === 0) return;
       if (horiz) { ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(o.fmt(v), b.x + 6, b.y); }
@@ -388,7 +384,7 @@ const killCharts = root => { (root._ch || []).forEach(c => { try { c.destroy(); 
 
 /* ---------- State ---------- */
 let M = null, D = null, snapshot = null, idx = -1, auto = false, autoT = null;
-const ui = { s3: { metric: 'sales', period: 'm' }, s11: { month: 'ALL' }, map: { code: 'IDSN' } };   // pilihan toggle, bertahan saat data di-refresh
+const ui = { s11: { month: 'ALL' }, map: { code: 'IDSN' }, daily: { month: null }, sales: { period: 'm' }, rev: { period: 'm' }, ratio: { period: 'm' }, turn: { month: 'semua', metric: 'sales' }, cust: { mode: 'sales' }, fo: { metric: 'sales' } };   // pilihan toggle, bertahan saat data di-refresh
 const stage = $('#stage');
 let slideEls = [];
 
@@ -457,7 +453,7 @@ SLIDES.push({
   html: () => {
     const s = M.invoiceCustomerSummary, y = M.yoyComparison, ins = insights().slice(0, 3);
     return `<div class="wrap">
-      ${head('02', 'Ringkasan Eksekutif', 'Denyut Bisnis 2026', 'Gambaran besar performa cabang tahun berjalan — semua angka diambil langsung dari Google Sheets.')}
+      ${head('00', 'Ringkasan Eksekutif', 'Denyut Bisnis 2026', 'Gambaran besar performa cabang tahun berjalan — semua angka diambil langsung dari Google Sheets.')}
       <div class="grid g3">
         ${kpi('Total Sales', ctr(s.totalSales, 'rp'), `${fPct(y.achievementSales)} dari target setahun`)}
         ${kpi('Total Revenue (Pelunasan)', ctr(M.revTrend.total, 'rp'), `Rasio terhadap sales ${fPct(M.salesToRevenueRatio.totalRatio)}`, 'mag', 'mg')}
@@ -471,66 +467,139 @@ SLIDES.push({
   },
 });
 
-/* 03 — SALES vs TARGET */
+/* ---------- Pembantu tambahan ---------- */
+const uniq = (arr, f) => new Set(arr.map(f)).size;
+const sumBy = (arr, f) => arr.reduce((s, x) => s + (f(x) || 0), 0);
+const achPill = p => `<span class="pill ${p >= 100 ? 'g' : p >= 80 ? 'y' : 'r'}">${fPct(p)} dari target</span>`;
+function fitOne(el) {   // kecilkan font angka besar (Rupiah penuh) bila melebihi lebar kartu
+  el.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+  while (el.scrollWidth > el.clientWidth + 1 && fs > 11 && n++ < 40) { fs -= 1; el.style.fontSize = fs + 'px'; }
+}
+function fitKV(root) { $$('.kv', root).forEach(fitOne); }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (typeof slideEls !== 'undefined' && slideEls[idx]) fitKV(slideEls[idx]); });
+function afterDraw(box) { fitKV(box); $$('.ctr', box).forEach(c => countUp(c, 0)); }
+const monthBtns = (cur, idxs, withAll) => (withAll ? `<button data-v="semua" class="${cur === 'semua' ? 'on' : ''}">Semua</button>` : '') + idxs.map(i => `<button data-v="${i}" class="${String(i) === String(cur) ? 'on' : ''}">${MONTH_NAMES_SHORT_ID[i]}</button>`).join('');
+
+/* 01 — DAILY PERFORMANCE */
+const TARGET_OTD = 80;
 SLIDES.push({
-  title: 'Sales vs Target',
+  title: 'Daily Performance',
   html: () => `<div class="wrap">
-    ${head('03', 'Pencapaian', 'Sales &amp; Revenue vs Target', 'Realisasi tahun ini dibandingkan target dan tahun lalu. Ganti metrik atau periode untuk menjelajah.')}
-    <div class="grid g21">
-      <div class="rv card">
-        <div class="ct"><b>Grafik</b> ${tg('metric', [['sales', 'Sales'], ['rev', 'Revenue']], ui.s3.metric)} ${tg('period', [['m', 'Bulanan'], ['q', 'Kuartal'], ['s', 'Semester']], ui.s3.period)}</div>
-        <div class="cbox"><canvas id="s3c"></canvas></div>
-      </div>
-      <div class="rv card mag" style="display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center">
-        <div class="ring" id="s3ring"><div class="rin"><b id="s3pct">0%</b><small>dari target</small></div></div>
-        <ul class="list" style="width:100%" id="s3stats"></ul>
-        <div id="s3chips" class="row c"></div>
-      </div>
-    </div>
-  </div>`,
-  enter: root => drawS3(root, true),
-  toggle: (root, key, v) => { ui.s3[key] = v; drawS3(root, false); },
+    ${head('01', 'Daily Performance', 'Performa Bulan Berjalan', 'Realisasi sales, revenue, invoice dan ketepatan kirim terhadap target. Pilih bulan untuk melihat periode lain.')}
+    <div class="rv row"><span class="ct" style="margin:0">Bulan</span><div class="tg" data-key="month" id="dMonths" style="flex-wrap:wrap"></div></div>
+    <div id="dBody" class="dbody"></div></div>`,
+  enter: root => drawDaily(root),
+  toggle: (root, key, v) => { ui.daily.month = +v; drawDaily(root); },
 });
-function drawS3(root, first) {
-  const { metric, period } = ui.s3, y = M.yoyComparison;
-  const cur = x => metric === 'sales' ? x.sales2026 : x.rev2026, prv = x => metric === 'sales' ? x.sales2025 : x.rev2025;
-  let items;
-  if (period === 'm') items = y.months.map(x => ({ l: MONTH_NAMES_SHORT_ID[x.monthIdx], c: cur(x), p: prv(x), t: x.targetSalesRevenue }));
-  else if (period === 'q') items = y.quarters.map(x => ({ l: 'Kuartal ' + x.quarter, c: metric === 'sales' ? x.sales2026 : x.rev2026, p: metric === 'sales' ? x.sales2025 : x.rev2025, t: x.target }));
-  else items = y.semesters.map(x => ({ l: x.label, c: metric === 'sales' ? x.sales2026 : x.rev2026, p: metric === 'sales' ? x.sales2025 : x.rev2025, t: x.target }));
+function drawDaily(root) {
+  const st = ui.daily;
+  if (st.month == null) st.month = D.asOf.getDate() >= 5 ? D.aIdx : Math.max(0, D.aIdx - 1);
+  const mi = st.month, y = M.yoyComparison, mo = y.months[mi], mName = MONTH_NAMES_ID[mi];
+  const tx = filterYear(M.transactions, CURRENT_YEAR).filter(t => t.orderDate.getMonth() === mi);
+  const rv = M.revAllNormalized.filter(r => r.paymentDate && r.paymentDate.getFullYear() === CURRENT_YEAR && r.paymentDate.getMonth() === mi);
+  const co = (arr, c) => arr.filter(t => t.company === c);
+  const sales = sumBy(tx, t => t.amount), salesM = sumBy(co(tx, 'MKI'), t => t.amount), salesC = sumBy(co(tx, 'CFN'), t => t.amount);
+  const revenue = sumBy(rv, r => r.pelunasan), revM = sumBy(co(rv, 'MKI'), r => r.pelunasan), revC = sumBy(co(rv, 'CFN'), r => r.pelunasan);
+  const target = mo ? mo.targetSalesRevenue : 0, pctS = target > 0 ? sales / target * 100 : 0, pctR = target > 0 ? revenue / target * 100 : 0;
+  const txNR = tx.filter(t => !t.isRetur), invoice = uniq(txNR, t => t.noInvoice), invM = uniq(co(txNR, 'MKI'), t => t.noInvoice), invC = uniq(co(txNR, 'CFN'), t => t.noInvoice);
+  const invTarget = (M.invoiceTargetKpi && M.invoiceTargetKpi.monthlyInvoiceTarget) || 280, pctI = invTarget > 0 ? invoice / invTarget * 100 : 0;
+  const invAll = uniq(tx, t => t.noInvoice), invOTD = uniq(tx.filter(t => (t.stage || '').toLowerCase() === 'complete' && t.statusKirim === 'Same Day'), t => t.noInvoice);
+  const otd = invAll > 0 ? invOTD / invAll * 100 : 0, ratio = sales > 0 ? revenue / sales * 100 : 0;
+  const dim = new Date(CURRENT_YEAR, mi + 1, 0).getDate(), perDay = Array(dim).fill(0); tx.forEach(t => { perDay[t.orderDate.getDate() - 1] += t.amount; });
+  const lastDay = mi === D.aIdx ? D.asOf.getDate() : dim;
+  const byW = new Map(); txNR.forEach(t => { const k = t.lokasi || 'TIDAK TERCATAT'; if (!byW.has(k)) byW.set(k, new Set()); byW.get(k).add(t.noInvoice); });
+  const topW = [...byW.entries()].map(([n, s]) => ({ n, v: s.size })).sort((a, b) => b.v - a.v).slice(0, 5);
+  const cov = (M.zonaWilayah.coveragePerBulan[mi] || {}).coverage || 0;
+  const dayTx = mi === D.aIdx ? tx.filter(t => t.orderDate.getDate() === D.asOf.getDate()) : [];
+  $('#dMonths', root).innerHTML = monthBtns(mi, [...Array(D.aIdx + 1).keys()], false);
+  $('#dBody', root).innerHTML = `
+    <div class="grid g4">
+      ${kpi('Total Sales — ' + mName, ctr(sales, 'rp'), `MKI ${fRp(salesM)} · CFN ${fRp(salesC)}<br>${target > 0 ? achPill(pctS) + ' · target ' + fRp(target) : 'Target belum tersedia'}`)}
+      ${kpi('Total Revenue — ' + mName, ctr(revenue, 'rp'), `MKI ${fRp(revM)} · CFN ${fRp(revC)}<br>${target > 0 ? achPill(pctR) : ''}`, 'mag', 'mg')}
+      ${kpi('Total Invoice — ' + mName, ctr(invoice, 'int'), `MKI ${fInt(invM)} · CFN ${fInt(invC)}<br>${achPill(pctI)} · target ${fInt(invTarget)}`)}
+      ${kpi('OTD Accuracy — ' + mName, ctr(otd, 'pct'), `${fInt(invOTD)} dari ${fInt(invAll)} invoice<br><span class="pill ${otd >= TARGET_OTD ? 'g' : 'r'}">target ${TARGET_OTD}%</span>`, 'mag', 'mg')}
+    </div>
+    <div class="grid g21">
+      <div class="card"><div class="ct"><b>Sales Harian</b> ${esc(mName)} ${CURRENT_YEAR}</div><div class="cbox sm"><canvas id="dchart"></canvas></div></div>
+      <div class="card mag">
+        <div class="ct"><b style="color:var(--mag)">Top 5 Wilayah</b> invoice ${esc(mName)}</div>
+        ${barRows(topW, topW.length ? topW[0].v : 1, fInt) || '<div class="ks">Belum ada transaksi.</div>'}
+        <ul class="list" style="margin-top:8px"><li>Rasio Revenue / Sales <b>${fPct(ratio)}</b></li><li>Coverage wilayah <b>${fInt(cov)} kab/kota</b></li>
+        ${dayTx.length ? `<li>Hari data terakhir (${esc(fmtDateShort(D.asOf))}) <b>${fRp(sumBy(dayTx, t => t.amount))}</b></li><li>Invoice hari itu <b>${fInt(uniq(dayTx.filter(t => !t.isRetur), t => t.noInvoice))}</b></li>` : ''}</ul>
+      </div>
+    </div>`;
   killCharts(root);
-  mk(root, 's3c', {
-    data: {
-      labels: items.map(i => i.l),
-      datasets: [
-        { type: 'bar', label: '2026', data: items.map(i => i.c > 0 ? i.c : null), backgroundColor: gradV(C.cy, 'rgba(109,74,255,.55)'), borderRadius: 6, order: 3, maxBarThickness: 46 },
-        { type: 'line', label: '2025', data: items.map(i => i.p), borderColor: C.mg, backgroundColor: C.mg, borderWidth: 2, borderDash: [6, 5], pointRadius: 3, tension: .3, order: 2 },
-        { type: 'line', label: 'Target', data: items.map(i => i.t), borderColor: C.am, backgroundColor: C.am, borderWidth: 2, pointRadius: 0, stepped: 'middle', order: 1 },
-      ],
+  mk(root, 'dchart', { type: 'bar', data: { labels: perDay.map((_, i) => i + 1), datasets: [{ label: 'Sales', data: perDay.map((v, i) => i < lastDay && v !== 0 ? v : null), backgroundColor: gradV(C.cy, 'rgba(109,74,255,.5)'), borderRadius: 4, maxBarThickness: 22 }] },
+    options: { plugins: { legend: { display: false }, tooltip: { callbacks: { title: c => 'Tanggal ' + c[0].label, label: tipRp } } }, scales: { x: { ...noGrid, ticks: { autoSkip: true, maxRotation: 0, font: { size: 11 } } }, y: { ...gridY, beginAtZero: true, ticks: { callback: axRp } } } } });
+  afterDraw($('#dBody', root));
+}
+
+/* 02 & 03 — TREN PENJUALAN / PENDAPATAN */
+function trendItems(metric, period) {
+  const y = M.yoyComparison, S = metric === 'sales';
+  const pick = x => ({ c: S ? x.sales2026 : x.rev2026, p: S ? x.sales2025 : x.rev2025 });
+  if (period === 'm') return y.months.map(x => ({ l: MONTH_NAMES_SHORT_ID[x.monthIdx], ...pick(x), t: x.targetSalesRevenue }));
+  const arr = period === 'q' ? y.quarters : y.semesters;
+  return arr.map(x => ({ l: period === 'q' ? 'Kuartal ' + x.quarter : x.label, ...pick(x), t: x.target }));
+}
+function trendSlide(metric) {
+  const S = metric === 'sales', key = S ? 'sales' : 'rev', no = S ? '02' : '03';
+  return {
+    title: S ? 'Tren Penjualan' : 'Tren Pendapatan',
+    html: () => {
+      const y = M.yoyComparison, s = M.invoiceCustomerSummary, r = M.revTrend;
+      const tiles = S
+        ? [kpi('Total Sales 2026', ctr(s.totalSales, 'rp'), 's.d. hari ini'), kpi('Invoice Unik', ctr(s.totalInvoiceUnik, 'int'), 'Tahun berjalan', 'mag', 'mg'), kpi('Customer Unik', ctr(s.totalCustomerUnik, 'int'), 'Tahun berjalan'), kpi('Pertumbuhan vs 2025', dlt(y.growthSales), 'Dibanding total sales 2025', 'mag')]
+        : [kpi('Total Revenue 2026', ctr(r.total, 'rp'), 's.d. hari ini'), kpi('Invoice Unik Terbayar', ctr(r.invoiceUnik, 'int'), 'Tahun berjalan', 'mag', 'mg'), kpi('Customer Unik Membayar', ctr(r.customerUnik, 'int'), 'Tahun berjalan'), kpi('Pertumbuhan vs 2025', dlt(y.growthRev), 'Dibanding total revenue 2025', 'mag')];
+      return `<div class="wrap">
+        ${head(no, S ? 'Penjualan' : 'Pendapatan', S ? 'Tren Penjualan (Sales)' : 'Tren Pendapatan (Revenue)', 'Realisasi tahun ini dibandingkan target dan tahun lalu. Ganti periode untuk menjelajah.')}
+        <div class="grid g4">${tiles.join('')}</div>
+        <div class="grid g21">
+          <div class="rv card"><div class="ct"><b>${S ? 'Sales' : 'Revenue'}</b> ${CURRENT_YEAR} vs 2025 &amp; target ${tg('period', [['m', 'Bulanan'], ['q', 'Kuartal'], ['s', 'Semester']], ui[key].period)}</div><div class="cbox sm"><canvas id="tc_${metric}"></canvas></div></div>
+          <div class="rv card mag" style="display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center">
+            <div class="ring ${S ? '' : 'gr'}" id="tring_${metric}"><div class="rin"><b id="tpct_${metric}">0%</b><small>dari target</small></div></div>
+            <ul class="list" style="width:100%" id="tstats_${metric}"></ul><div id="tchips_${metric}" class="row c"></div>
+          </div>
+        </div></div>`;
     },
+    enter: root => drawTrend(root, metric, true),
+    toggle: (root, k, v) => { ui[key][k] = v; drawTrend(root, metric, false); },
+  };
+}
+function drawTrend(root, metric, first) {
+  const key = metric === 'sales' ? 'sales' : 'rev', y = M.yoyComparison, items = trendItems(metric, ui[key].period);
+  killCharts(root);
+  mk(root, 'tc_' + metric, {
+    data: { labels: items.map(i => i.l), datasets: [
+      { type: 'bar', label: String(CURRENT_YEAR), data: items.map(i => i.c > 0 ? i.c : null), backgroundColor: gradV(C.cy, 'rgba(109,74,255,.55)'), borderRadius: 6, order: 3, maxBarThickness: 46 },
+      { type: 'line', label: '2025', data: items.map(i => i.p), borderColor: C.mg, backgroundColor: C.mg, borderWidth: 2, borderDash: [6, 5], pointRadius: 3, tension: .3, order: 2 },
+      { type: 'line', label: 'Target', data: items.map(i => i.t), borderColor: C.am, backgroundColor: C.am, borderWidth: 2, pointRadius: 0, stepped: 'middle', order: 1 },
+    ] },
     options: { plugins: { legend: { position: 'bottom', labels: { sort: (a, b) => a.datasetIndex - b.datasetIndex } }, tooltip: { callbacks: { label: tipRp } } }, scales: { x: noGrid, y: { ...gridY, beginAtZero: true, ticks: { callback: axRp } } }, interaction: { mode: 'index', intersect: false } },
   });
   const ach = metric === 'sales' ? y.achievementSales : y.achievementRev, tot = metric === 'sales' ? y.totalSales2026 : y.totalRev2026, prevTot = metric === 'sales' ? y.totalSales2025 : y.totalRev2025;
-  const ring = $('#s3ring', root); ring.className = 'ring' + (metric === 'rev' ? ' gr' : '');
-  const pctEl = $('#s3pct', root); pctEl.dataset.v = ach; pctEl.dataset.f = 'pct'; countUp(pctEl, first ? 250 : 0); animRing(ring, ach, first ? 250 : 0);
-  $('#s3stats', root).innerHTML = `<li>Realisasi <b>${fRp(tot)}</b></li><li>Target setahun <b>${fRp(y.totalTarget)}</b></li><li>Sisa menuju target <b>${fRp(Math.max(0, y.totalTarget - tot))}</b></li><li>Total 2025 <b>${fRp(prevTot)}</b></li>`;
+  const ring = $('#tring_' + metric, root), pctEl = $('#tpct_' + metric, root);
+  pctEl.dataset.v = ach; pctEl.dataset.f = 'pct'; countUp(pctEl, first ? 250 : 0); animRing(ring, ach, first ? 250 : 0);
+  $('#tstats_' + metric, root).innerHTML = `<li>Realisasi <b>${fRp(tot)}</b></li><li>Target setahun <b>${fRp(y.totalTarget)}</b></li><li>Sisa menuju target <b>${fRp(Math.max(0, y.totalTarget - tot))}</b></li><li>Total 2025 <b>${fRp(prevTot)}</b></li>`;
   const l = lfl(metric);
-  $('#s3chips', root).innerHTML = `<span class="dl ${tot >= prevTot ? 'up' : 'dn'}" title="Dibanding total setahun 2025">vs total 2025 ${dlt(((tot / prevTot) - 1) * 100).replace(/<[^>]+>/g, '')}</span>` + (l ? `<span class="dl ${l.growth >= 0 ? 'up' : 'dn'}" title="Dibanding periode yang sama 2025">YTD s/d ${esc(l.upto)} ${l.growth >= 0 ? '▲' : '▼'} ${fDec(Math.abs(l.growth), 1)}%</span>` : '');
+  $('#tchips_' + metric, root).innerHTML = `<span class="dl ${tot >= prevTot ? 'up' : 'dn'}" title="Dibanding total setahun 2025">vs total 2025 ${tot >= prevTot ? '▲' : '▼'} ${fDec(Math.abs((tot / prevTot - 1) * 100), 1)}%</span>` + (l ? `<span class="dl ${l.growth >= 0 ? 'up' : 'dn'}" title="Dibanding periode yang sama 2025">YTD s/d ${esc(l.upto)} ${l.growth >= 0 ? '▲' : '▼'} ${fDec(Math.abs(l.growth), 1)}%</span>` : '');
+  fitKV(root);
 }
-
+SLIDES.push(trendSlide('sales'));
 /* 04 — MKI vs CFN */
 SLIDES.push({
   title: 'MKI vs CFN',
   html: () => {
-    const cs = M.salesByCompany.companies;
-    const card = (c, mg) => `<div class="rv card ${mg ? 'mag' : ''}">
+    const cs = M.salesByCompany.companies, rcs = M.revenueByCompany.companies;
+    const card = (c, mg) => { const rc = rcs.find(x => x.company === c.company) || { revenue: 0, pct: 0, invoiceUnik: 0 }; return `<div class="rv card ${mg ? 'mag' : ''}">
       <div class="ct"><b style="color:${mg ? 'var(--mag)' : 'var(--cyan)'}">${esc(c.company)}</b> ${fPct(c.pct)} dari total sales</div>
       <div class="kv ${mg ? 'mg' : ''}">${ctr(c.sales, 'rp')}</div>
       <div class="row" style="margin:6px 0 10px"><span class="ks"><b style="color:#fff">${fInt(c.invoiceUnik)}</b> invoice</span><span class="ks"><b style="color:#fff">${fInt(c.customerUnik)}</b> customer</span><span class="ks"><b style="color:#fff">${fInt(c.qty)}</b> qty</span></div>
-      <div class="ct">Top produk</div>
-      <ul class="list">${(c.topProducts || []).slice(0, 3).map(p => `<li>${esc(p.kode)} <b>${fRp(p.sales)}</b></li>`).join('')}</ul></div>`;
+      <div class="ct">Revenue</div><div class="kv sm ${mg ? 'mg' : ''}" style="margin:0 0 4px">${fRp(rc.revenue)}</div><div class="ks">${fPct(rc.pct)} dari total revenue · ${fInt(rc.invoiceUnik)} invoice terbayar</div>
+      <div class="ct" style="margin-top:10px">Top produk</div><ul class="list">${(c.topProducts || []).slice(0, 3).map(p => `<li>${esc(p.kode)} <b>${fRp(p.sales)}</b></li>`).join('')}</ul></div>`; };
     return `<div class="wrap">
-      ${head('04', 'Komposisi Perusahaan', 'MKI <span style="color:var(--mag)">×</span> CFN', 'Kontribusi masing-masing entitas terhadap sales tahun berjalan.')}
+      ${head('02 · 03', 'Sales &amp; Revenue by Company', 'MKI <span style="color:var(--mag)">×</span> CFN', 'Kontribusi masing-masing entitas terhadap sales dan revenue tahun berjalan.')}
       <div class="grid g3" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr)">
         <div class="rv card"><div class="ct"><b>Porsi Sales</b></div><div class="cbox sm"><canvas id="s4c"></canvas></div></div>
         ${cs[0] ? card(cs[0], false) : ''}${cs[1] ? card(cs[1], true) : ''}
@@ -543,28 +612,64 @@ SLIDES.push({
   },
 });
 
+
+SLIDES.push(trendSlide('rev'));
+
+/* 04 — RASIO SALES TO REVENUE */
+SLIDES.push({
+  title: 'Rasio Sales to Revenue',
+  html: () => {
+    const r = M.salesToRevenueRatio;
+    return `<div class="wrap">
+      ${head('04', 'Rasio', 'Rasio Sales to Revenue', 'Seberapa besar sales yang sudah menjadi kas (pelunasan). 100% berarti seluruh sales terbayar pada periode yang sama.')}
+      <div class="grid g3">
+        ${kpi('Total Sales ' + CURRENT_YEAR, ctr(r.totalSales, 'rp'), 'Nilai penjualan')}
+        ${kpi('Total Revenue ' + CURRENT_YEAR, ctr(r.totalRevenue, 'rp'), 'Nilai pelunasan', 'mag', 'mg')}
+        ${kpi('Rasio Revenue / Sales', ctr(r.totalRatio, 'pct'), r.totalRatio >= 100 ? 'Kas melampaui sales periode ini' : 'Sebagian sales belum tertagih')}
+      </div>
+      <div class="rv card"><div class="ct"><b>Rasio per Periode</b> ${tg('period', [['m', 'Bulanan'], ['q', 'Kuartal'], ['s', 'Semester']], ui.ratio.period)}</div><div class="cbox"><canvas id="rt_c"></canvas></div></div></div>`;
+  },
+  enter: root => drawRatio(root),
+  toggle: (root, k, v) => { ui.ratio[k] = v; drawRatio(root); },
+});
+function drawRatio(root) {
+  const r = M.salesToRevenueRatio, p = ui.ratio.period;
+  const arr = (p === 'm' ? r.monthly : p === 'q' ? r.quarters : r.semesters).map(x => ({ ...x, l: p === 'm' ? MONTH_NAMES_SHORT_ID[x.monthIdx] : x.label }));
+  killCharts(root);
+  mk(root, 'rt_c', {
+    data: { labels: arr.map(x => x.l), datasets: [
+      { type: 'bar', label: 'Rasio', data: arr.map(x => x.sales > 0 ? x.ratio : null), backgroundColor: arr.map(x => x.ratio >= 100 ? 'rgba(16,185,129,.85)' : 'rgba(10,108,255,.8)'), borderRadius: 6, maxBarThickness: 56, order: 2 },
+      { type: 'line', label: '100%', data: arr.map(() => 100), borderColor: C.am, borderWidth: 2, borderDash: [6, 5], pointRadius: 0, order: 1 },
+    ] },
+    options: { layout: { padding: { top: 18 } }, plugins: { legend: { display: false }, valueLabels: { fmt: v => fPct(v, 1) },
+      tooltip: { callbacks: { label: c => c.datasetIndex === 0 ? ` Rasio: ${fPct(c.parsed.y, 1)}` : ' Acuan 100%', afterBody: it => { const x = arr[it[0].dataIndex]; return x ? [`Sales: ${fRp(x.sales)}`, `Revenue: ${fRp(x.revenue)}`] : []; } } } },
+      scales: { x: noGrid, y: { ...gridY, beginAtZero: true, ticks: { callback: v => v + '%' } } } },
+  });
+}
+
 /* 05 — COVERAGE AREA */
 SLIDES.push({
   title: 'Coverage Area',
   html: () => {
     const z = M.zonaWilayah, zc = z.zoneCounts;
     return `<div class="wrap">
-      ${head('05', 'Coverage Area', 'Jangkauan Wilayah', `Zona berdasar total invoice unik per kab/kota: <b>hijau</b> &gt; 50, <b>kuning</b> 20–50, <b>merah</b> 0–20 invoice.`)}
+      ${head('05', 'Performa &amp; Zona Wilayah', 'Jangkauan Wilayah', `Zona berdasar total invoice unik per kab/kota: <b>hijau</b> &gt; 50, <b>kuning</b> 20–50, <b>merah</b> 0–20 invoice.`)}
       <div class="grid g4">
-        ${kpi('Wilayah Aktif', `${ctr(z.wilayahAktif.length, 'int')}<span style="font-size:.5em;color:var(--soft)"> / ${fInt(z.totalWilayah)}</span>`, 'Kab/kota bertransaksi')}
+        ${kpi('Total Wilayah Tercatat', ctr(z.totalWilayah, 'int'), `${fInt(z.wilayahAktif.length)} aktif bertransaksi`)}
         <div class="rv card"><div class="kl">Zona Hijau</div><div class="kv" style="color:var(--grn)">${ctr(zc.hijau, 'int')}</div><div class="ks">&gt; 50 invoice</div></div>
         <div class="rv card"><div class="kl">Zona Kuning</div><div class="kv" style="color:var(--amb)">${ctr(zc.kuning, 'int')}</div><div class="ks">20 – 50 invoice</div></div>
         <div class="rv card"><div class="kl">Zona Merah</div><div class="kv" style="color:var(--red)">${ctr(zc.merah, 'int')}</div><div class="ks">0 – 20 invoice (peluang)</div></div>
       </div>
       <div class="grid g2">
-        <div class="rv card"><div class="ct"><b>Top 10 Wilayah</b> berdasarkan sales</div><div class="cbox"><canvas id="s5a"></canvas></div></div>
-        <div class="rv card mag"><div class="ct"><b>Coverage per Bulan</b> kab/kota aktif · bulan lengkap</div><div class="cbox"><canvas id="s5b"></canvas></div></div>
-      </div></div>`;
+        <div class="rv card"><div class="ct"><b>Top 10 Wilayah</b> berdasarkan sales</div><div class="cbox sm"><canvas id="s5a"></canvas></div></div>
+        <div class="rv card mag"><div class="ct"><b>Coverage per Bulan</b> kab/kota aktif · bulan lengkap</div><div class="cbox sm"><canvas id="s5b"></canvas></div></div>
+      </div>
+      <div class="rv card"><div class="ct"><b>Wilayah Tanpa Pembelanjaan</b> sejak Januari ${CURRENT_YEAR} · ${fInt(z.wilayahTanpaPembelanjaan.length)} kab/kota</div><div class="row" style="gap:6px">${z.wilayahTanpaPembelanjaan.map(w => `<span class="pill n">${esc(w.nama)}</span>`).join('') || '<span class="ks">Semua wilayah sudah bertransaksi.</span>'}</div></div></div>`;
   },
   enter: root => {
     const z = M.zonaWilayah, top = [...z.salesByWilayah].sort((a, b) => b.sales - a.sales).slice(0, 10);
     mk(root, 's5a', { type: 'bar', data: { labels: top.map(t => t.lokasi), datasets: [{ data: top.map(t => t.sales), backgroundColor: gradH(C.cy, 'rgba(109,74,255,.6)'), borderRadius: 5, barPercentage: .78 }] },
-      options: { indexAxis: 'y', layout: { padding: { right: 78 } }, plugins: { legend: { display: false }, valueLabels: { fmt: fRp }, tooltip: { callbacks: { label: c => ` ${fRp(c.parsed.x)} • ${fInt(top[c.dataIndex].invoiceUnik)} invoice` } } }, scales: { x: { ...gridY, ticks: { callback: axRp } }, y: { ...noGrid, ticks: { font: { size: 12 } } } } } });
+      options: { indexAxis: 'y', layout: { padding: { right: 125 } }, plugins: { legend: { display: false }, valueLabels: { fmt: fRp }, tooltip: { callbacks: { label: c => ` ${fRp(c.parsed.x)} • ${fInt(top[c.dataIndex].invoiceUnik)} invoice` } } }, scales: { x: { ...gridY, ticks: { display: false } }, y: { ...noGrid, ticks: { font: { size: 12 } } } } } });
     const cov = z.coveragePerBulan.filter(c => c.totalInvoice > 0 && c.monthIdx !== D.partialIdx);
     mk(root, 's5b', { type: 'line', data: { labels: cov.map(c => MONTH_NAMES_SHORT_ID[c.monthIdx]), datasets: [{ label: 'Kab/kota aktif', data: cov.map(c => c.coverage), borderColor: C.mg, borderWidth: 3, tension: .35, fill: true, pointRadius: 4, pointBackgroundColor: '#fff',
       backgroundColor: ctx => { const a = ctx.chart.chartArea; if (!a) return 'rgba(214,40,143,.2)'; const g = ctx.chart.ctx.createLinearGradient(0, a.bottom, 0, a.top); g.addColorStop(0, 'rgba(214,40,143,0)'); g.addColorStop(1, 'rgba(214,40,143,.4)'); return g; } }] },
@@ -590,7 +695,7 @@ SLIDES.push({
   html: () => {
     const list = Object.values(M.zonaWilayah.provinceZones).sort((a, b) => b.total - a.total);
     return `<div class="wrap">
-      ${head('06', 'Peta Sebaran', 'Peta Jangkauan Indonesia', 'Warna provinsi mengikuti total invoice unik seluruh kab/kota di dalamnya. Arahkan kursor atau sentuh provinsi untuk melihat rinciannya.')}
+      ${head('05', 'Peta Sebaran', 'Peta Jangkauan Indonesia', 'Warna provinsi mengikuti total invoice unik seluruh kab/kota di dalamnya. Arahkan kursor atau sentuh provinsi untuk melihat rinciannya.')}
       <div class="grid g21">
         <div class="rv card">
           <div class="ct"><b>Peta</b> zona per provinsi
@@ -647,59 +752,46 @@ function selectProv(root) {
     <div class="ks" style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(30,80,200,.2)">Seluruh jangkauan: <b style="color:var(--ink)">${fInt(all.length)}</b> provinsi · <b style="color:var(--ink)">${fInt(totalInv)}</b> invoice</div>`;
 }
 
-/* 07 — PRODUK & KABEL 1 CORE */
-SLIDES.push({
-  title: 'Produk & 1 Core',
-  html: () => {
-    const f = M.fiberOptic1Core, mk_ = f.byCompany.MKI || { sales: 0 }, cf = f.byCompany.CFN || { sales: 0 };
-    return `<div class="wrap">
-      ${head('07', 'Produk Unggulan', 'Top Produk &amp; Kabel 1 Core', 'Produk dengan kontribusi sales tertinggi, plus performa khusus kabel fiber optik 1 core.')}
-      <div class="grid g2">
-        <div class="rv card"><div class="ct"><b>Top 8 Produk</b> berdasarkan sales</div><div class="cbox"><canvas id="s6a"></canvas></div></div>
-        <div class="rv card mag">
-          <div class="ct"><b style="color:var(--mag)">Kabel 1 Core</b> sales bulanan</div>
-          <div class="row" style="margin-bottom:6px"><div class="kv mg">${ctr(f.totalSales, 'rp')}</div><span class="ks">${fInt(f.totalQty)} qty &nbsp;·&nbsp; MKI ${fRp(mk_.sales)} &nbsp;·&nbsp; CFN ${fRp(cf.sales)}</span></div>
-          <div class="cbox sm"><canvas id="s6b"></canvas></div>
-        </div>
-      </div></div>`;
-  },
-  enter: root => {
-    const top = M.topProducts.topBySales.slice(0, 8);
-    mk(root, 's6a', { type: 'bar', data: { labels: top.map(t => t.kode), datasets: [{ data: top.map(t => t.sales), backgroundColor: gradH(C.cy, 'rgba(109,74,255,.6)'), borderRadius: 5, barPercentage: .78 }] },
-      options: { indexAxis: 'y', layout: { padding: { right: 78 } }, plugins: { legend: { display: false }, valueLabels: { fmt: fRp }, tooltip: { callbacks: { label: c => ` ${fRp(c.parsed.x)} • ${fInt(top[c.dataIndex].qty)} qty • ${fInt(top[c.dataIndex].invoiceUnik)} invoice` } } }, scales: { x: { ...gridY, ticks: { callback: axRp } }, y: noGrid } } });
-    const f = M.fiberOptic1Core.monthly;
-    mk(root, 's6b', { type: 'bar', data: { labels: f.map(x => MONTH_NAMES_SHORT_ID[x.monthIdx]), datasets: [{ data: f.map(x => x.sales > 0 ? x.sales : null), backgroundColor: gradV(C.mg, 'rgba(109,74,255,.5)'), borderRadius: 5, maxBarThickness: 34 }] },
-      options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${fRp(c.parsed.y)} • ${fInt(f[c.dataIndex].qty)} qty` } } }, scales: { x: noGrid, y: { ...gridY, beginAtZero: true, ticks: { callback: axRp } } } } });
-  },
-});
 
-/* 07 — PELANGGAN */
+
+/* 06 — TURNOVER GUDANG */
 SLIDES.push({
-  title: 'Pelanggan',
+  title: 'Turnover Gudang',
   html: () => {
-    const cf = M.customerFrequency, top = cf.top10BySales.slice(0, 5), max = top.length ? top[0].totalSales : 1;
+    const tp = M.topProducts, st = M.stock, top = tp.topBySales[0] || { kode: '-', sales: 0 };
+    const slow = [...st.stockTidakTerjual].sort((a, b) => b.nilaiStockGD - a.nilaiStockGD).slice(0, 6), low = [...st.stockTerjualDibawah5].sort((a, b) => b.nilaiStockGD - a.nilaiStockGD).slice(0, 5);
     return `<div class="wrap">
-      ${head('08', 'Pelanggan', 'Basis Customer &amp; Loyalitas', 'Seberapa luas dan seberapa sering pelanggan bertransaksi.')}
-      <div class="grid g3">
-        ${kpi('Total Customer', ctr(cf.totalCustomer, 'int'), 'Customer unik tahun ini')}
-        ${kpi('Rata-rata Frekuensi', ctr(cf.avgFrequency, 'x'), 'Belanja per customer', 'mag', 'mg')}
-        ${kpi('Rata-rata Nilai', ctr(cf.avgSalesPerCustomer, 'rp'), 'Sales per customer')}
+      ${head('06', 'Turnover Gudang', 'Perputaran Kode Barang', 'Kode barang terlaris menurut bulan, serta barang yang ada stok namun tidak bergerak.')}
+      <div class="grid g4">
+        ${kpi('Kode Barang Terjual', ctr(tp.totalProductCount, 'int'), 'Tahun berjalan')}
+        ${kpi('Terlaris', `<span style="font-size:.85em">${esc(top.kode)}</span>`, fRp(top.sales), 'mag', 'mg')}
+        ${kpi('Stok Tidak Bergerak', ctr(st.stockTidakTerjual.length, 'int'), 'Ada stok, belum pernah terjual')}
+        ${kpi('Terjual &lt; 5 Unit', ctr(st.stockTerjualDibawah5.length, 'int'), 'Ada stok, penjualan sangat rendah', 'mag', 'mg')}
       </div>
-      <div class="grid g3" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.2fr)">
-        <div class="rv card"><div class="ct"><b>Customer Unik</b> per bulan lengkap</div><div class="cbox sm"><canvas id="s7a"></canvas></div></div>
-        <div class="rv card mag"><div class="ct"><b>Frekuensi Belanja</b></div><div class="cbox sm"><canvas id="s7b"></canvas></div></div>
-        <div class="rv card"><div class="ct"><b>Top 5 Customer</b> berdasarkan sales</div>${barRows(top.map(t => ({ n: t.customer, v: t.totalSales })), max, fRp)}</div>
+      <div class="rv row"><span class="ct" style="margin:0">Bulan</span><div class="tg" data-key="month" id="tMonths" style="flex-wrap:wrap"></div>${tg('metric', [['sales', 'Sales'], ['qty', 'Qty']], ui.turn.metric)}</div>
+      <div class="grid g21">
+        <div class="rv card"><div class="ct" id="tTitle"></div><div class="cbox"><canvas id="tu_c"></canvas></div></div>
+        <div class="rv card mag"><div class="ct"><b style="color:var(--mag)">Stok Ada, Belum Pernah Terjual</b> nilai stok tertinggi</div>
+          <ul class="list">${slow.map(i => `<li><span title="${esc(i.deskripsi)}">${esc(i.kode)}</span><b>${fInt(i.stockTotal)} unit · ${fRp(i.nilaiStockGD)}</b></li>`).join('')}</ul>
+          <div class="ct" style="margin-top:12px"><b style="color:var(--mag)">Terjual di Bawah 5 Unit</b></div>
+          <ul class="list">${low.map(i => `<li><span title="${esc(i.deskripsi)}">${esc(i.kode)}</span><b>terjual ${fInt(i.qtyTerjual)} · stok ${fInt(i.stockTotal)}</b></li>`).join('')}</ul></div>
       </div></div>`;
   },
-  enter: root => {
-    const cu = M.customerUnikTrend.perBulan.filter(x => x.customerUnik > 0 && x.monthIdx !== D.partialIdx);
-    mk(root, 's7a', { type: 'bar', data: { labels: cu.map(x => MONTH_NAMES_SHORT_ID[x.monthIdx]), datasets: [{ data: cu.map(x => x.customerUnik), backgroundColor: gradV(C.cy, 'rgba(109,74,255,.5)'), borderRadius: 5, maxBarThickness: 30 }] },
-      options: { layout: { padding: { top: 18 } }, plugins: { legend: { display: false }, valueLabels: { fmt: fInt } }, scales: { x: { ...noGrid, ticks: { autoSkip: false, maxRotation: 0, font: { size: 11 } } }, y: { ...gridY, beginAtZero: true } } } });
-    const fd = M.customerFrequency.frequencyDistribution;
-    mk(root, 's7b', { type: 'doughnut', data: { labels: fd.map(x => x.label), datasets: [{ data: fd.map(x => x.customerCount), backgroundColor: [C.rd, C.am, C.lm, C.cy, C.vi], borderWidth: 3, borderColor: '#fff', hoverOffset: 6 }] },
-      options: { cutout: '62%', plugins: { legend: { position: 'bottom', labels: { font: { size: 12 }, padding: 8 } }, tooltip: { callbacks: { label: c => ` ${c.label}: ${fInt(c.parsed)} customer (${fPct(fd[c.dataIndex].pct)})` } } } } });
-  },
+  enter: root => drawTurn(root),
+  toggle: (root, k, v) => { ui.turn[k] = v; drawTurn(root); },
 });
+function drawTurn(root) {
+  const st = ui.turn, S = st.metric === 'sales', all = st.month === 'semua';
+  let tx = filterYear(M.transactions, CURRENT_YEAR); if (!all) tx = tx.filter(t => t.orderDate.getMonth() === +st.month);
+  const g = new Map(); tx.forEach(t => { const k = t.kodeBarang || '-'; const o = g.get(k) || { k, sales: 0, qty: 0, inv: new Set() }; o.sales += t.amount; o.qty += t.qty; o.inv.add(t.noInvoice); g.set(k, o); });
+  const top = [...g.values()].sort((a, b) => (S ? b.sales - a.sales : b.qty - a.qty)).slice(0, 10);
+  $('#tMonths', root).innerHTML = monthBtns(st.month, [...Array(D.aIdx + 1).keys()], true);
+  $$('.tg[data-key=metric] button', root).forEach(b => b.classList.toggle('on', b.dataset.v === st.metric));
+  $('#tTitle', root).innerHTML = `<b>Top 10 Kode Barang</b> ${all ? 'seluruh tahun' : esc(MONTH_NAMES_ID[+st.month])} · berdasarkan ${S ? 'sales' : 'qty'}`;
+  killCharts(root);
+  mk(root, 'tu_c', { type: 'bar', data: { labels: top.map(t => t.k), datasets: [{ data: top.map(t => S ? t.sales : t.qty), backgroundColor: gradH(C.cy, 'rgba(109,74,255,.6)'), borderRadius: 5, barPercentage: .78 }] },
+    options: { indexAxis: 'y', layout: { padding: { right: S ? 125 : 55 } }, plugins: { legend: { display: false }, valueLabels: { fmt: S ? fRp : fInt }, tooltip: { callbacks: { label: c => ` ${fRp(top[c.dataIndex].sales)} • ${fInt(top[c.dataIndex].qty)} qty • ${fInt(top[c.dataIndex].inv.size)} invoice` } } }, scales: { x: { ...gridY, ticks: { display: false } }, y: noGrid } } });
+}
 
 /* 08 — LOGISTIK */
 SLIDES.push({
@@ -707,7 +799,7 @@ SLIDES.push({
   html: () => {
     const dv = M.delivery, sd = dv.deliveryStatus.sameDay, co = dv.deliveryStatus.cutOff;
     return `<div class="wrap">
-      ${head('09', 'Logistik', 'Kecepatan &amp; Pola Pengiriman', 'Ketepatan pengiriman same day, metode kirim, dan ekspedisi paling banyak dipakai.')}
+      ${head('08', 'Delivery &amp; Ekspedisi', 'Kecepatan &amp; Pola Pengiriman', 'Ketepatan pengiriman same day, metode kirim, dan ekspedisi paling banyak dipakai.')}
       <div class="grid g4">
         ${kpi('Total Pengiriman', ctr(dv.total, 'int'), 'Baris pengiriman')}
         ${kpi('Total Koli', ctr(dv.totalKoli, 'int'), 'Seluruh pengiriman', 'mag', 'mg')}
@@ -733,33 +825,6 @@ SLIDES.push({
   },
 });
 
-/* 09 — STOK & PO */
-SLIDES.push({
-  title: 'Stok & PO Gudang',
-  html: () => {
-    const st = M.stock, po = M.poGudang, pctDone = po.totalPO > 0 ? po.completeCount / po.totalPO * 100 : 0;
-    return `<div class="wrap">
-      ${head('10', 'Gudang', 'Stok &amp; Purchase Order', 'Nilai persediaan gudang Makassar dan progres kedatangan barang dari PO.')}
-      <div class="grid g4">
-        ${kpi('Nilai Stok Gudang', ctr(st.totalNilaiStockGD, 'rp'), `${fInt(st.itemCount)} kode barang`)}
-        ${kpi('Total Stok (unit)', ctr(st.totalStockAll, 'int'), `MKI ${fInt(st.totalStockMKI)} · CFN ${fInt(st.totalStockCFN)}`, 'mag', 'mg')}
-        ${kpi('Stok Tak Bergerak', ctr(st.stockTidakTerjual.length, 'int'), `+ ${fInt(st.stockTerjualDibawah5.length)} kode terjual &lt; 5 unit`)}
-        ${kpi('PO Selesai', ctr(pctDone, 'pct'), `${fInt(po.completeCount)} dari ${fInt(po.totalPO)} PO`, 'mag', 'mg')}
-      </div>
-      <div class="grid g2">
-        <div class="rv card"><div class="ct"><b>Stok per Entitas</b> unit</div><div class="cbox sm"><canvas id="s9a"></canvas></div></div>
-        <div class="rv card mag"><div class="ct"><b>PO Gudang</b> per bulan · qty dipesan</div><div class="cbox sm"><canvas id="s9b"></canvas></div></div>
-      </div></div>`;
-  },
-  enter: root => {
-    const st = M.stock;
-    mk(root, 's9a', { type: 'doughnut', data: { labels: ['MKI', 'CFN'], datasets: [{ data: [st.totalStockMKI, st.totalStockCFN], backgroundColor: [C.cy, C.mg], borderWidth: 3, borderColor: '#fff', hoverOffset: 8 }] },
-      options: { cutout: '66%', plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => ` ${c.label}: ${fInt(c.parsed)} unit` } } } } });
-    const mo = M.poGudang.monthly;
-    mk(root, 's9b', { type: 'bar', data: { labels: mo.map(x => String(x.label).slice(0, 3)), datasets: [{ data: mo.map(x => x.qty), backgroundColor: gradV(C.mg, 'rgba(109,74,255,.5)'), borderRadius: 5, maxBarThickness: 34 }] },
-      options: { layout: { padding: { top: 18 } }, plugins: { legend: { display: false }, valueLabels: { fmt: fInt }, tooltip: { callbacks: { label: c => ` ${fInt(c.parsed.y)} qty • ${fInt(mo[c.dataIndex].count)} PO` } } }, scales: { x: noGrid, y: { ...gridY, beginAtZero: true } } } });
-  },
-});
 
 /* 10 — PIUTANG */
 SLIDES.push({
@@ -767,7 +832,7 @@ SLIDES.push({
   html: () => {
     const ar = M.ar;
     return `<div class="wrap">
-      ${head('11', 'Piutang', 'Piutang &amp; Umur Tagihan', 'Sisa saldo piutang belum lunas, sebaran umur (aging), dan asal bulan fakturnya.')}
+      ${head('09', 'Piutang', 'Piutang &amp; Umur Tagihan', 'Sisa saldo piutang belum lunas, sebaran umur (aging), dan asal bulan fakturnya.')}
       <div class="grid g4">
         ${kpi('Sisa Saldo Piutang', ctr(ar.totalSisaSaldo, 'rp'), `${fInt(ar.belumLunasCount)} faktur belum lunas`)}
         ${kpi('Rasio AR terhadap Sales', ctr(ar.ratioARtoSales, 'pct'), 'Sisa piutang ÷ total sales', 'mag', 'mg')}
@@ -789,6 +854,78 @@ SLIDES.push({
       options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${fRp(c.parsed.y)} • ${fInt(per[c.dataIndex].n)} invoice` } } }, scales: { x: noGrid, y: { ...gridY, beginAtZero: true, ticks: { callback: axRp } } } } });
   },
 });
+
+
+
+/* 10 — FREKUENSI CUSTOMER */
+SLIDES.push({
+  title: 'Frekuensi Customer',
+  html: () => {
+    const cf = M.customerFrequency;
+    return `<div class="wrap">
+      ${head('10', 'Frekuensi Customer', 'Basis Customer &amp; Loyalitas', 'Seberapa luas dan seberapa sering pelanggan bertransaksi.')}
+      <div class="grid g4">
+        ${kpi('Total Customer Unik', ctr(cf.totalCustomer, 'int'), 'Tahun berjalan')}
+        ${kpi('Rata-rata Frekuensi', ctr(cf.avgFrequency, 'x'), 'Transaksi per customer', 'mag', 'mg')}
+        ${kpi('Rata-rata Sales / Customer', ctr(cf.avgSalesPerCustomer, 'rp'), 'Tahun berjalan')}
+        ${kpi('Customer Tidak Aktif', ctr(cf.churnedCustomers.length, 'int'), 'Tidak berbelanja ≥ 2 bulan', 'mag', 'mg')}
+      </div>
+      <div class="grid g3" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr)">
+        <div class="rv card"><div class="ct"><b>Customer Unik</b> per bulan lengkap</div><div class="cbox sm"><canvas id="s7a"></canvas></div></div>
+        <div class="rv card mag"><div class="ct"><b>Frekuensi Belanja</b></div><div class="cbox sm"><canvas id="s7b"></canvas></div></div>
+        <div class="rv card"><div class="ct"><b>Top 10 Customer</b> ${tg('mode', [['sales', 'Nilai'], ['freq', 'Frekuensi']], ui.cust.mode)}</div><div id="custTop"></div></div>
+      </div></div>`;
+  },
+  enter: root => {
+    const cu = M.customerUnikTrend.perBulan.filter(x => x.customerUnik > 0 && x.monthIdx !== D.partialIdx);
+    mk(root, 's7a', { type: 'bar', data: { labels: cu.map(x => MONTH_NAMES_SHORT_ID[x.monthIdx]), datasets: [{ data: cu.map(x => x.customerUnik), backgroundColor: gradV(C.cy, 'rgba(109,74,255,.5)'), borderRadius: 5, maxBarThickness: 30 }] },
+      options: { layout: { padding: { top: 18 } }, plugins: { legend: { display: false }, valueLabels: { fmt: fInt } }, scales: { x: { ...noGrid, ticks: { autoSkip: false, maxRotation: 0, font: { size: 11 } } }, y: { ...gridY, beginAtZero: true } } } });
+    const fd = M.customerFrequency.frequencyDistribution;
+    mk(root, 's7b', { type: 'doughnut', data: { labels: fd.map(x => x.label), datasets: [{ data: fd.map(x => x.customerCount), backgroundColor: [C.rd, C.am, C.lm, C.cy, C.vi], borderWidth: 3, borderColor: '#fff', hoverOffset: 6 }] },
+      options: { cutout: '62%', plugins: { legend: { position: 'bottom', labels: { font: { size: 12 }, padding: 8 } }, tooltip: { callbacks: { label: c => ` ${c.label}: ${fInt(c.parsed)} customer (${fPct(fd[c.dataIndex].pct)})` } } } } });
+    drawCust(root);
+  },
+  toggle: (root, k, v) => { ui.cust[k] = v; drawCust(root); },
+});
+function drawCust(root) {
+  const cf = M.customerFrequency, S = ui.cust.mode === 'sales', list = (S ? cf.top10BySales : cf.top10ByFrequency).slice(0, 10);
+  const rows = list.map(t => ({ n: t.customer, v: S ? t.totalSales : t.frequency })), max = rows.length ? Math.max(...rows.map(r => r.v)) : 1;
+  const box = $('#custTop', root); if (!box) return;
+  box.innerHTML = barRows(rows, max, S ? fRp : v => fInt(v) + '×');
+  $$('.tr i', box).forEach(i => { i.style.width = 0; requestAnimationFrame(() => requestAnimationFrame(() => { i.style.width = ''; })); });
+}
+
+/* 11 — FIBER OPTIC 1-CORE */
+const FO_COLORS = [C.cy, C.vi, C.mg, C.am, C.gn];
+SLIDES.push({
+  title: 'Fiber Optic 1-Core',
+  html: () => {
+    const f = M.fiberOptic1Core, mki = f.byCompany.MKI || { sales: 0, qty: 0 }, cfn = f.byCompany.CFN || { sales: 0, qty: 0 };
+    const sh = v => f.totalSales > 0 ? v / f.totalSales * 100 : 0, maxK = f.byKode.length ? f.byKode[0].sales : 1;
+    return `<div class="wrap">
+      ${head('11', 'Fiber Optic 1-Core', 'Kabel Fiber Optik 1-Core', 'Performa lima kode barang kabel fiber optik 1 core sepanjang tahun.')}
+      <div class="grid g4">
+        ${kpi('Total Sales FO 1-Core', ctr(f.totalSales, 'rp'), 'Lima kode barang')}
+        ${kpi('Total Quantity Terjual', ctr(f.totalQty, 'int'), 'Seluruh kode barang', 'mag', 'mg')}
+        ${kpi('Kontribusi MKI', ctr(mki.sales, 'rp'), `${fPct(sh(mki.sales))} · ${fInt(mki.qty)} qty`)}
+        ${kpi('Kontribusi CFN', ctr(cfn.sales, 'rp'), `${fPct(sh(cfn.sales))} · ${fInt(cfn.qty)} qty`, 'mag', 'mg')}
+      </div>
+      <div class="grid g21">
+        <div class="rv card"><div class="ct"><b>Tren Bulanan</b> per kode barang ${tg('metric', [['sales', 'Sales'], ['qty', 'Qty']], ui.fo.metric)}</div><div class="cbox"><canvas id="fo_c"></canvas></div></div>
+        <div class="rv card mag"><div class="ct"><b style="color:var(--mag)">Detail per Kode Barang</b> sales</div>
+          ${barRows(f.byKode.map(k => ({ n: k.kode, v: k.sales })), maxK, fRp)}
+          <ul class="list" style="margin-top:8px">${f.byKode.map(k => `<li>${esc(k.kode)} <b>${fInt(k.qty)} qty</b></li>`).join('')}</ul></div>
+      </div></div>`;
+  },
+  enter: root => drawFo(root),
+  toggle: (root, k, v) => { ui.fo[k] = v; drawFo(root); },
+});
+function drawFo(root) {
+  const f = M.fiberOptic1Core, S = ui.fo.metric === 'sales';
+  killCharts(root);
+  mk(root, 'fo_c', { type: 'bar', data: { labels: MONTH_NAMES_SHORT_ID, datasets: f.byKode.map((k, i) => ({ label: k.kode, data: k.monthly.map(m => (S ? m.sales : m.qty) || null), backgroundColor: FO_COLORS[i % FO_COLORS.length], borderRadius: 3, maxBarThickness: 36 })) },
+    options: { plugins: { legend: { position: 'bottom' }, tooltip: { mode: 'index', callbacks: { label: c => ` ${c.dataset.label}: ${S ? fRp(c.parsed.y) : fInt(c.parsed.y) + ' qty'}` } } }, scales: { x: { ...noGrid, stacked: true }, y: { ...gridY, stacked: true, beginAtZero: true, ticks: { callback: axRp } } } } });
+}
 
 /* 11 — KPI PERSONEL */
 const rankCmp = (a, b) => (b.skorAkhir - a.skorAkhir) || (b.percent - a.percent) || (b.totalJamKerja - a.totalJamKerja);
@@ -823,17 +960,20 @@ function drawS11(root) {
   $$('.tr i', root).forEach(i => { i.style.width = 0; requestAnimationFrame(() => requestAnimationFrame(() => { i.style.width = ''; })); });
 }
 
+
 /* 12 — PENUTUP */
 SLIDES.push({
   title: 'Penutup',
   html: () => `<div class="wrap">
-    ${head('13', 'Sorotan', 'Poin Penting Tahun Ini', 'Ringkasan otomatis yang disusun dari data terbaru.')}
+    ${head('END', 'Sorotan', 'Poin Penting Tahun Ini', 'Ringkasan otomatis yang disusun dari data terbaru.')}
     <ul class="rv insights">${insights().map(t => `<li><span>${t}</span></li>`).join('')}</ul>
     <div class="rv row" style="margin-top:6px"><h2 class="h2" style="font-size:clamp(1.6rem,4vw,3.1rem)">TERIMA KASIH</h2><span class="sp"></span>
       <button class="btn-l" id="bRestart">⟲ Ulangi dari awal</button><a class="btn-l" href="index.html">Buka dashboard lengkap →</a></div>
     <div class="rv hint">Disusun otomatis dari data live · s/d ${esc(fmtDate(D.asOf))}</div></div>`,
   enter: root => { const b = $('#bRestart', root); if (b) b.onclick = () => go(0); },
 });
+
+
 
 /* ==========================================================================
    ENGINE
@@ -853,7 +993,7 @@ function buildSlides() {
 }
 function enterSlide(i) {
   const el = slideEls[i], S = SLIDES[i]; if (!el) return;
-  el.scrollTop = 0; killCharts(el);
+  el.scrollTop = 0; killCharts(el); fitKV(el);
   $$('.ctr', el).forEach(c => countUp(c));
   $$('.ring', el).forEach(r => r.style.setProperty('--p', 0));
   try { S.enter && S.enter(el); } catch (e) { console.error('Slide enter gagal:', S.title, e); }
@@ -927,6 +1067,7 @@ stage.addEventListener('touchend', e => {
   if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - tT < 700) (dx < 0 ? next : prev)();
 }, { passive: true });
 if (!document.fullscreenEnabled && !document.webkitFullscreenEnabled) $('#bFs').style.display = 'none';
+addEventListener('resize', () => { if (slideEls[idx]) fitKV(slideEls[idx]); });
 setInterval(() => { $('#clock').textContent = new Date().toLocaleTimeString('id-ID', { hour12: false }); }, 1000);
 
 /* ---------- Latar partikel ---------- */
