@@ -167,6 +167,19 @@ a{color:var(--cyan)}
 .btn-l{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;border:1px solid var(--cyan);background:#fff;color:var(--cyan);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:.2s;box-shadow:0 4px 12px rgba(59,123,240,.12)}
 .btn-l:hover{background:var(--cyan);color:#fff;box-shadow:0 8px 22px rgba(59,123,240,.35)}
 
+/* ---------- Tabel rincian ---------- */
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.tbl th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:left;font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px;border-bottom:1px dashed rgba(50,80,150,.16);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl td.nm{font-weight:600;color:var(--ink)}
+.pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--soft)}
+.pager button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;font-family:var(--mono);font-size:12px;color:var(--cyan);transition:.2s}
+.pager button:hover:not([disabled]){background:var(--cyan);color:#fff}
+.pager button[disabled]{opacity:.35;cursor:default}
+.hintbar{font-size:13px;color:var(--soft)}
 /* ---------- Peta ---------- */
 .map-wrap{position:relative;min-height:120px}
 .map-wrap svg{display:block;width:100%;height:auto}
@@ -376,7 +389,7 @@ const killCharts = root => { (root._ch || []).forEach(c => { try { c.destroy(); 
 
 /* ---------- State ---------- */
 let M = null, D = null, snapshot = null, idx = -1, auto = false, autoT = null;
-const ui = { s11: { month: 'ALL' }, map: { code: 'IDSN' }, daily: { month: null }, sales: { period: 'm' }, rev: { period: 'm' }, ratio: { period: 'm' }, turn: { month: 'semua', metric: 'sales' }, cust: { mode: 'sales' }, fo: { metric: 'sales' } };   // pilihan toggle, bertahan saat data di-refresh
+const ui = { s11: { month: 'ALL' }, map: { code: 'IDSN' }, daily: { month: null }, sales: { period: 'm' }, rev: { period: 'm' }, ratio: { period: 'm' }, turn: { month: 'semua', metric: 'sales' }, cust: { mode: 'sales' }, fo: { metric: 'sales' }, ar: { kind: null, key: null, page: 1 } };   // pilihan toggle, bertahan saat data di-refresh
 const stage = $('#stage');
 let slideEls = [];
 
@@ -446,7 +459,7 @@ SLIDES.push({
   html: () => {
     const s = M.invoiceCustomerSummary, y = M.yoyComparison, ins = insights().slice(0, 3);
     return `<div class="wrap">
-      ${head('00', 'Ringkasan Eksekutif', 'Denyut Bisnis 2026', 'Gambaran besar performa cabang tahun berjalan — semua angka diambil langsung dari Google Sheets.')}
+      ${head('00', 'Ringkasan Eksekutif', 'Denyut Bisnis 2026', 'Gambaran besar performa cabang tahun berjalan.')}
       <div class="grid g3">
         ${kpi('Total Sales', ctr(s.totalSales, 'rp'), `${fPct(y.achievementSales)} dari target setahun`)}
         ${kpi('Total Revenue (Pelunasan)', ctr(M.revTrend.total, 'rp'), `Rasio terhadap sales ${fPct(M.salesToRevenueRatio.totalRatio)}`, 'mag', 'mg')}
@@ -546,7 +559,7 @@ function trendSlide(metric) {
         ? [kpi('Total Sales 2026', ctr(s.totalSales, 'rp'), 's.d. hari ini'), kpi('Invoice Unik', ctr(s.totalInvoiceUnik, 'int'), 'Tahun berjalan', 'mag', 'mg'), kpi('Customer Unik', ctr(s.totalCustomerUnik, 'int'), 'Tahun berjalan'), kpi('Pertumbuhan vs 2025', dlt(y.growthSales), 'Dibanding total sales 2025', 'mag')]
         : [kpi('Total Revenue 2026', ctr(r.total, 'rp'), 's.d. hari ini'), kpi('Invoice Unik Terbayar', ctr(r.invoiceUnik, 'int'), 'Tahun berjalan', 'mag', 'mg'), kpi('Customer Unik Membayar', ctr(r.customerUnik, 'int'), 'Tahun berjalan'), kpi('Pertumbuhan vs 2025', dlt(y.growthRev), 'Dibanding total revenue 2025', 'mag')];
       return `<div class="wrap">
-        ${head(no, S ? 'Penjualan' : 'Pendapatan', S ? 'Tren Penjualan (Sales)' : 'Tren Pendapatan (Revenue)', 'Realisasi tahun ini dibandingkan target dan tahun lalu. Ganti periode untuk menjelajah.')}
+        ${head(no, S ? 'Penjualan' : 'Pendapatan', S ? 'Tren Penjualan (Sales)' : 'Tren Pendapatan (Revenue)', 'Realisasi tahun ini dibandingkan target dan tahun lalu.')}
         <div class="grid g4">${tiles.join('')}</div>
         <div class="grid g21">
           <div class="rv card"><div class="ct"><b>${S ? 'Sales' : 'Revenue'}</b> ${CURRENT_YEAR} vs 2025 &amp; target ${tg('period', [['m', 'Bulanan'], ['q', 'Kuartal'], ['s', 'Semester']], ui[key].period)}</div><div class="cbox sm"><canvas id="tc_${metric}"></canvas></div></div>
@@ -614,7 +627,7 @@ SLIDES.push({
   html: () => {
     const r = M.salesToRevenueRatio;
     return `<div class="wrap">
-      ${head('04', 'Rasio', 'Rasio Sales to Revenue', 'Seberapa besar sales yang sudah menjadi kas (pelunasan). 100% berarti seluruh sales terbayar pada periode yang sama.')}
+      ${head('04', 'Rasio', 'Rasio Sales to Revenue')}
       <div class="grid g3">
         ${kpi('Total Sales ' + CURRENT_YEAR, ctr(r.totalSales, 'rp'), 'Nilai penjualan')}
         ${kpi('Total Revenue ' + CURRENT_YEAR, ctr(r.totalRevenue, 'rp'), 'Nilai pelunasan', 'mag', 'mg')}
@@ -688,7 +701,7 @@ SLIDES.push({
   html: () => {
     const list = Object.values(M.zonaWilayah.provinceZones).sort((a, b) => b.total - a.total);
     return `<div class="wrap">
-      ${head('05', 'Peta Sebaran', 'Peta Jangkauan Indonesia', 'Warna provinsi mengikuti total invoice unik seluruh kab/kota di dalamnya. Arahkan kursor atau sentuh provinsi untuk melihat rinciannya.')}
+      ${head('05', 'Peta Sebaran', 'Peta Jangkauan Indonesia', 'Warna provinsi mengikuti total invoice unik seluruh kab/kota di dalamnya.')}
       <div class="grid g21">
         <div class="rv card">
           <div class="ct"><b>Peta</b> zona per provinsi
@@ -833,20 +846,48 @@ SLIDES.push({
         ${kpi('MKI · CFN', `<span style="font-size:.62em">${fRp(ar.byCompany.MKI ? ar.byCompany.MKI.sisaSaldo : 0)}<br>${fRp(ar.byCompany.CFN ? ar.byCompany.CFN.sisaSaldo : 0)}</span>`, 'Sisa saldo per entitas', 'mag')}
       </div>
       <div class="grid g2">
-        <div class="rv card"><div class="ct"><b>Aging</b> sisa saldo per kategori</div><div class="cbox sm"><canvas id="s10a"></canvas></div></div>
-        <div class="rv card mag"><div class="ct"><b>Belum Lunas</b> per bulan faktur</div><div class="cbox sm"><canvas id="s10b"></canvas></div></div>
-      </div></div>`;
+        <div class="rv card"><div class="ct"><b>Aging</b> sisa saldo per kategori · <span style="text-transform:none;letter-spacing:0">klik batang</span></div><div class="cbox sm"><canvas id="s10a"></canvas></div></div>
+        <div class="rv card mag"><div class="ct"><b>Belum Lunas</b> per bulan faktur · <span style="text-transform:none;letter-spacing:0">klik batang</span></div><div class="cbox sm"><canvas id="s10b"></canvas></div></div>
+      </div>
+      <div id="arDrill" class="rv card"></div></div>`;
   },
   enter: root => {
     const ag = [...M.ar.agingBuckets].sort((a, b) => b.sisaSaldo - a.sisaSaldo), tot = ag.reduce((s, x) => s + x.sisaSaldo, 0);
     mk(root, 's10a', { type: 'bar', data: { labels: ag.map(a => a.kategori), datasets: [{ data: ag.map(a => a.sisaSaldo), backgroundColor: gradV(C.rd, 'rgba(255,176,32,.55)'), borderRadius: 6, maxBarThickness: 60 }] },
-      options: { layout: { padding: { top: 18 } }, plugins: { legend: { display: false }, valueLabels: { fmt: fRp }, tooltip: { callbacks: { label: c => ` ${fRp(c.parsed.y)} • ${fInt(ag[c.dataIndex].count)} faktur • ${fPct(tot > 0 ? c.parsed.y / tot * 100 : 0)}` } } }, scales: { x: noGrid, y: { ...gridY, beginAtZero: true, ticks: { callback: axRp } } } } });
+      options: { layout: { padding: { top: 18 } }, onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; }, onClick: (e, els) => { if (els.length) openArDrill(root, 'aging', ag[els[0].index].kategori); }, plugins: { legend: { display: false }, valueLabels: { fmt: fRp }, tooltip: { callbacks: { label: c => ` ${fRp(c.parsed.y)} • ${fInt(ag[c.dataIndex].count)} faktur • ${fPct(tot > 0 ? c.parsed.y / tot * 100 : 0)}`, footer: () => 'Klik untuk melihat rincian' } } }, scales: { x: noGrid, y: { ...gridY, beginAtZero: true, ticks: { callback: axRp } } } } });
     const bl = M.ar.items.filter(i => i.sisaSaldo > 0 && i.tanggal && i.tanggal.getFullYear() === CURRENT_YEAR);
     const per = MONTH_NAMES_SHORT_ID.map((_, k) => { const rows = bl.filter(i => i.tanggal.getMonth() === k); return { v: rows.reduce((s, i) => s + i.sisaSaldo, 0), n: new Set(rows.map(i => i.noFaktur)).size }; });
     mk(root, 's10b', { type: 'bar', data: { labels: MONTH_NAMES_SHORT_ID, datasets: [{ data: per.map(p => p.v > 0 ? p.v : null), backgroundColor: gradV(C.mg, 'rgba(122,105,245,.5)'), borderRadius: 5, maxBarThickness: 30 }] },
-      options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${fRp(c.parsed.y)} • ${fInt(per[c.dataIndex].n)} invoice` } } }, scales: { x: noGrid, y: { ...gridY, beginAtZero: true, ticks: { callback: axRp } } } } });
+      options: { onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; }, onClick: (e, els) => { if (els.length && per[els[0].index].v > 0) openArDrill(root, 'bulan', String(els[0].index)); }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${fRp(c.parsed.y)} • ${fInt(per[c.dataIndex].n)} invoice`, footer: () => 'Klik untuk melihat rincian' } } }, scales: { x: noGrid, y: { ...gridY, beginAtZero: true, ticks: { callback: axRp } } } } });
+    drawArDrill(root);
   },
 });
+
+const AR_PAGE = 8;
+function openArDrill(root, kind, key) { ui.ar = { kind, key, page: 1 }; drawArDrill(root); const b = $('#arDrill', root); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+function arDrillItems() {
+  const { kind, key } = ui.ar; let items = M.ar.items.filter(i => i.sisaSaldo > 0);
+  items = kind === 'aging' ? items.filter(i => (i.kategori || 'Lainnya') === key) : items.filter(i => i.tanggal && i.tanggal.getFullYear() === CURRENT_YEAR && i.tanggal.getMonth() === +key);
+  return items.sort((a, b) => b.sisaSaldo - a.sisaSaldo);
+}
+function drawArDrill(root) {
+  const box = $('#arDrill', root); if (!box) return;
+  if (!ui.ar.kind) { box.innerHTML = '<div class="ct"><b>Rincian Piutang</b></div><p class="hintbar">Klik salah satu batang pada grafik <b>Aging</b> atau <b>Belum Lunas</b> untuk melihat nama customer dan fakturnya.</p>'; box.onclick = null; return; }
+  const items = arDrillItems(), pages = Math.max(1, Math.ceil(items.length / AR_PAGE)); if (ui.ar.page > pages) ui.ar.page = pages;
+  const shown = items.slice((ui.ar.page - 1) * AR_PAGE, ui.ar.page * AR_PAGE), total = sumBy(items, i => i.sisaSaldo);
+  const label = ui.ar.kind === 'aging' ? 'Aging ' + ui.ar.key : 'Faktur ' + MONTH_NAMES_ID[+ui.ar.key] + ' ' + CURRENT_YEAR;
+  box.innerHTML = `<div class="ct"><b>Rincian Piutang</b> ${esc(label)} · ${fInt(items.length)} faktur · total ${fRp(total)}<button class="btn-l" data-act="close" style="margin-left:auto;padding:4px 12px;font-size:11px">Tutup ✕</button></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Customer</th><th>No Faktur</th><th>Tanggal</th><th>Entitas</th><th>Aging</th><th class="r">Sisa Saldo</th></tr></thead>
+    <tbody>${shown.map(i => `<tr><td class="nm">${esc(i.customer)}</td><td>${esc(i.noFaktur)}</td><td>${i.tanggal ? esc(fmtDateShort(i.tanggal)) : '-'}</td><td>${esc(i.company)}</td><td>${esc(i.aging)}</td><td class="r">${fRp(i.sisaSaldo)}</td></tr>`).join('') || '<tr><td colspan="6" class="hintbar">Tidak ada faktur belum lunas.</td></tr>'}</tbody></table></div>
+    <div class="pager"><button data-act="prev" ${ui.ar.page <= 1 ? 'disabled' : ''}>← Sebelumnya</button><span>Hal ${ui.ar.page} / ${pages}</span><button data-act="next" ${ui.ar.page >= pages ? 'disabled' : ''}>Berikutnya →</button></div>`;
+  box.onclick = e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'close') ui.ar = { kind: null, key: null, page: 1 }; else if (a === 'prev') ui.ar.page--; else if (a === 'next') ui.ar.page++;
+    drawArDrill(root);
+  };
+}
+
 
 
 
