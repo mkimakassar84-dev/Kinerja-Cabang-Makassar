@@ -180,6 +180,23 @@ a{color:var(--cyan)}
 .pager button:hover:not([disabled]){background:var(--cyan);color:#fff}
 .pager button[disabled]{opacity:.35;cursor:default}
 .hintbar{font-size:13px;color:var(--soft)}
+/* ---------- Pilar strategis ---------- */
+.ptx{font-size:15px;line-height:1.65;color:var(--ink)}
+.ptx.sm{font-size:14.5px}
+.pflow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.pflow span{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--cyan)}
+.pflow i{font-style:normal;color:var(--soft)}
+.pflow .rt{background:var(--cyan);color:#fff;border-color:var(--cyan)}
+.pbul{display:flex;flex-direction:column;gap:14px;list-style:none}
+.pbul li{display:flex;gap:12px;font-size:14.5px;line-height:1.6}
+.pbul li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--cyan)}
+.pbul li b{color:var(--ink)}
+.pnum{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--soft);margin-bottom:6px}
+.ph{font-size:17px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.ba{margin-top:16px;border-top:1px dashed rgba(50,80,150,.2);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.bah{display:grid;grid-template-columns:1fr 1fr;gap:26px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.bar2{display:grid;grid-template-columns:1fr 14px 1fr;gap:6px;align-items:start;font-size:13.5px;line-height:1.5}
+.bar2 span:first-child{color:var(--soft)}.bar2 span:last-child{color:var(--ink);font-weight:600}.bar2 i{font-style:normal;color:var(--cyan);text-align:center}
 /* ---------- Peta ---------- */
 .map-wrap{position:relative;min-height:120px}
 .map-wrap svg{display:block;width:100%;height:auto}
@@ -1034,6 +1051,79 @@ function drawS11(root) {
   $$('.tr i', root).forEach(i => { i.style.width = 0; requestAnimationFrame(() => requestAnimationFrame(() => { i.style.width = ''; })); });
 }
 
+
+/* 13 & 14 — PILAR STRATEGIS (Operational Issue) */
+SLIDES.push({
+  title: 'Operational Issue 1: Transformasi Sistem',
+  html: () => {
+    const s = M.invoiceCustomerSummary, r = M.revTrend, dv = M.delivery, ar = M.ar;
+    const rows = [
+      ['Bergantung pada individu-individu kunci', 'Sistem mandiri, operasional tidak lagi bergantung pada individu'],
+      ['Pengetahuan dan data terfragmentasi', 'Satu sumber data terintegrasi untuk seluruh tim'],
+      ['Pengelolaan data manual', 'Dashboard dan presentasi otomatis, diperbarui berkala'],
+      ['Keputusan berdasar perkiraan', 'Keputusan berbasis data akurat dan real-time'],
+    ];
+    return `<div class="wrap">
+    ${head('13', 'Operational Issue 1', 'Transformasi Sistem: Integrasi Data &amp; Efisiensi Operasional', 'Dari Ketergantungan Individu Menuju Sistem Mandiri')}
+    <div class="rv row"><span class="ct" style="margin:0"><b>Dilacak sistem saat ini</b> · data s/d ${esc(fmtDateShort(D.asOf))}</span></div>
+    <div class="grid g4">
+      ${kpi('Sales Tahun Ini', ctr(s.totalSales, 'rp'), `${fInt(s.totalInvoiceUnik)} invoice unik`)}
+      ${kpi('Revenue Tahun Ini', ctr(r.total, 'rp'), `${fInt(r.invoiceUnik)} invoice terbayar`, 'mag', 'mg')}
+      ${kpi('Pengiriman Terlacak', ctr(dv.total, 'int'), `${fInt(dv.totalKoli)} koli · ${fPct(dv.deliveryStatus.sameDay.pct)} same day`)}
+      ${kpi('Piutang Terpantau', ctr(ar.totalSisaSaldo, 'rp'), `${fInt(ar.belumLunasCount)} faktur belum lunas`, 'mag', 'mg')}
+    </div>
+    <div class="grid g2">
+      <div class="rv card mag"><div class="ph">Solusi Inovatif: Sistem Terintegrasi</div>
+        <div class="ptx sm">Sebelumnya, operasional cabang Makassar sering terkendala ketergantungan pada individu kunci, dengan pengetahuan dan data yang terfragmentasi. Kami mengimplementasikan sistem terintegrasi yang melacak Sales, Revenue, Delivery dan AR secara <i>real-time</i>, dengan visibilitas penuh dari penjualan hingga collection.</div>
+        <div class="pflow"><span>Sales</span><i>→</i><span>Revenue</span><i>→</i><span>Delivery</span><i>→</i><span>AR</span><i>→</i><span class="rt">Real-time</span></div>
+        <div class="ba"><div class="bah"><span>Sebelum</span><span>Sesudah</span></div>${rows.map(x => `<div class="bar2"><span>${x[0]}</span><i>→</i><span>${x[1]}</span></div>`).join('')}</div></div>
+      <div class="rv card"><div class="ph">Dampak Positif &amp; Keunggulan Kompetitif</div>
+        <ul class="pbul">
+          <li><span><b>Kontrol Manajemen yang Lebih Baik:</b> akses langsung ke data terkini, memungkinkan intervensi dan koreksi strategis yang cepat.</span></li>
+          <li><span><b>Efektivitas Kerja Meningkat:</b> proses bisnis lebih efisien, waktu untuk pengelolaan data manual berkurang sehingga tim fokus pada aktivitas bernilai tambah.</span></li>
+          <li><span><b>Sistem Mandiri:</b> fondasi operasional tidak lagi bergantung pada individu, operasional tetap optimal bila terjadi perubahan, cabang lebih tangguh dan adaptif.</span></li>
+          <li><span><b>Pengambilan Keputusan Berbasis Data:</b> keputusan didukung data akurat, meminimalkan spekulasi dan meningkatkan probabilitas keberhasilan.</span></li>
+        </ul></div>
+    </div></div>`;
+  },
+  enter: root => fitKV(root),
+});
+SLIDES.push({
+  title: 'Operational Issue 2: Workflow & KPI',
+  html: () => {
+    const kp = M.kpiPersonel.byMonth.ALL || { people: [] }, ppl = kp.people.filter(p => p.hasData);
+    const best = ppl.length ? [...ppl].sort((a, b) => b.skorAkhir - a.skorAkhir)[0] : null, m = pilarMonths(), done = m.filter(x => x.done), hit = done.filter(x => x.pct >= 80).length;
+    return `<div class="wrap">
+    ${head('14', 'Operational Issue 2', 'Perbaikan Workflow &amp; Manajemen Kinerja (by KPI)', 'Restrukturisasi operasional yang berfokus pada alur kerja yang efisien dan manajemen kinerja berbasis data, agar tim termotivasi dan berorientasi pada hasil.')}
+    <div class="grid g3">
+      <div class="rv card"><div class="pnum">01</div><div class="ph">Restrukturisasi Alur Kerja</div><div class="ptx sm">Alur kerja harian dianalisis dan diperbaiki untuk menghilangkan <i>bottleneck</i>: penyederhanaan proses, otomatisasi tugas berulang, dan komunikasi antar tim yang lebih baik.</div></div>
+      <div class="rv card mag"><div class="pnum">02</div><div class="ph">Budaya Berbasis Kinerja (KPI)</div><div class="ptx sm">Setiap individu memiliki KPI yang jelas, spesifik, dan dapat dicapai, yang berkontribusi langsung pada tujuan cabang dan perusahaan, sehingga setiap staf tahu apa yang harus dicapai dan bagaimana kontribusinya diukur.</div></div>
+      <div class="rv card"><div class="pnum">03</div><div class="ph">Sistem Reward Inovatif</div><div class="ptx sm">Penghargaan <b>"Low Cost-High Impact Employees Engagement"</b> diberikan saat pencapaian Revenue menyentuh 80%: motivasi intrinsik dan ekstrinsik, dampak besar dengan biaya minimal.</div></div>
+    </div>
+    <div class="grid g21">
+      <div class="rv card"><div class="ct"><b>Pencapaian Revenue</b> per bulan terhadap target · ambang reward 80%</div><div class="cbox sm"><canvas id="pl_c"></canvas></div></div>
+      <div class="rv card mag"><div class="ct"><b style="color:var(--mag)">Bukti di Lapangan</b></div>
+        <ul class="list">
+          <li>Bulan revenue ≥ 80% target <b>${fInt(hit)} dari ${fInt(done.length)} bulan</b></li>
+          <li>Personel dinilai KPI <b>${fInt(ppl.length)} orang</b></li>
+          <li>Rata-rata kepatuhan <b>${fPct(kp.avgPercent || 0)}</b></li>
+          ${best ? `<li>Skor akhir tertinggi <b>${esc(best.name)} · ${fInt(best.skorAkhir)}</b></li>` : ''}
+        </ul>
+        <div class="ptx sm" style="margin-top:12px">Moral tim meningkat, kompetisi sehat dan kolaborasi lebih baik. Tim lebih solid, termotivasi, dan memiliki <i>sense of belonging</i> terhadap target perusahaan.</div></div>
+    </div></div>`;
+  },
+  enter: root => drawPilar2(root),
+});
+function pilarMonths() {
+  return M.yoyComparison.months.filter(x => x.monthIdx <= D.aIdx).map(x => ({ l: MONTH_NAMES_SHORT_ID[x.monthIdx], v: x.rev2026, t: x.targetSalesRevenue, pct: x.targetSalesRevenue > 0 ? x.rev2026 / x.targetSalesRevenue * 100 : 0, done: x.monthIdx < D.aIdx }));
+}
+function drawPilar2(root) {
+  const m = pilarMonths(); killCharts(root);
+  mk(root, 'pl_c', { data: { labels: m.map(x => x.l), datasets: [
+    { type: 'bar', data: m.map(x => +x.pct.toFixed(1)), backgroundColor: m.map(x => !x.done ? 'rgba(122,105,245,.28)' : x.pct >= 80 ? 'rgba(59,123,240,.85)' : 'rgba(201,70,138,.75)'), borderRadius: 6, order: 2, maxBarThickness: 44 },
+    { type: 'line', label: 'Ambang reward 80%', data: m.map(() => 80), borderColor: C.am, backgroundColor: C.am, borderWidth: 2, borderDash: [6, 5], pointRadius: 0, order: 1 },
+  ] }, options: { layout: { padding: { top: 18 } }, plugins: { legend: { display: false }, valueLabels: { fmt: v => fDec(v, 0) + '%' }, tooltip: { callbacks: { title: c => m[c[0].dataIndex].l + (m[c[0].dataIndex].done ? '' : ' (berjalan)'), label: c => c.datasetIndex === 0 ? ` ${fPct(c.parsed.y)} • ${fRp(m[c.dataIndex].v)}` : ' Ambang reward 80%', footer: c => c[0].datasetIndex === 0 ? 'Target ' + fRp(m[c[0].dataIndex].t) : '' } } }, scales: { x: noGrid, y: { ...gridY, beginAtZero: true, ticks: { callback: v => v + '%' } } } } });
+}
 
 /* 12 — PENUTUP */
 SLIDES.push({
