@@ -389,7 +389,7 @@ const killCharts = root => { (root._ch || []).forEach(c => { try { c.destroy(); 
 
 /* ---------- State ---------- */
 let M = null, D = null, snapshot = null, idx = -1, auto = false, autoT = null;
-const ui = { s11: { month: 'ALL' }, map: { code: 'IDSN' }, daily: { month: null }, sales: { period: 'm' }, rev: { period: 'm' }, ratio: { period: 'm' }, turn: { month: 'semua', metric: 'sales' }, cust: { mode: 'sales' }, fo: { metric: 'sales' }, ar: { kind: null, key: null, page: 1 } };   // pilihan toggle, bertahan saat data di-refresh
+const ui = { s11: { month: 'ALL' }, map: { code: 'IDSN' }, daily: { month: null }, sales: { period: 'm' }, rev: { period: 'm' }, ratio: { period: 'm' }, turn: { month: 'semua', metric: 'sales' }, stk: { co: 'all' }, cust: { mode: 'sales' }, fo: { metric: 'sales' }, ar: { kind: null, key: null, page: 1 } };   // pilihan toggle, bertahan saat data di-refresh
 const stage = $('#stage');
 let slideEls = [];
 
@@ -797,6 +797,46 @@ function drawTurn(root) {
   killCharts(root);
   mk(root, 'tu_c', { type: 'bar', data: { labels: top.map(t => t.k), datasets: [{ data: top.map(t => S ? t.sales : t.qty), backgroundColor: gradH(C.cy, 'rgba(122,105,245,.6)'), borderRadius: 5, barPercentage: .78 }] },
     options: { indexAxis: 'y', layout: { padding: { right: S ? 125 : 55 } }, plugins: { legend: { display: false }, valueLabels: { fmt: S ? fRp : fInt }, tooltip: { callbacks: { label: c => ` ${fRp(top[c.dataIndex].sales)} • ${fInt(top[c.dataIndex].qty)} qty • ${fInt(top[c.dataIndex].inv.size)} invoice` } } }, scales: { x: { ...gridY, ticks: { display: false } }, y: noGrid } } });
+}
+
+/* 07 — NILAI STOK GUDANG */
+const stkVal = (i, co) => i.harga * (co === 'mki' ? i.stockMKI : co === 'cfn' ? i.stockCFN : i.stockMKI + i.stockCFN);
+const stkUnit = (i, co) => co === 'mki' ? i.stockMKI : co === 'cfn' ? i.stockCFN : i.stockMKI + i.stockCFN;
+function stkTotals() {
+  const it = M.stock.items, mki = sumBy(it, i => stkVal(i, 'mki')), cfn = sumBy(it, i => stkVal(i, 'cfn'));
+  return { mki, cfn, all: mki + cfn };
+}
+SLIDES.push({
+  title: 'Nilai Stok Gudang',
+  html: () => {
+    const st = M.stock, t = stkTotals(), pm = t.all > 0 ? t.mki / t.all * 100 : 0, idle = sumBy(st.stockTidakTerjual, i => i.nilaiStockGD);
+    return `<div class="wrap">
+      ${head('07', 'Stok Gudang', 'Nilai Stok Gudang Makassar', '')}
+      <div class="grid g4">
+        ${kpi('Total Nilai Stok', ctr(t.all, 'rp'), `${fInt(st.totalStockAll)} unit · ${fInt(st.itemCount)} kode barang`)}
+        ${kpi('Stok MKI', ctr(t.mki, 'rp'), `${fInt(st.totalStockMKI)} unit · ${fPct(pm)} dari nilai`, 'mag', 'mg')}
+        ${kpi('Stok CFN', ctr(t.cfn, 'rp'), `${fInt(st.totalStockCFN)} unit · ${fPct(100 - pm)} dari nilai`)}
+        ${kpi('Stok Tidak Bergerak', ctr(idle, 'rp'), `${fInt(st.stockTidakTerjual.length)} kode, belum pernah terjual`, 'mag', 'mg')}
+      </div>
+      <div class="rv row"><span class="ct" style="margin:0">Perusahaan</span>${tg('co', [['all', 'MKI + CFN'], ['mki', 'MKI'], ['cfn', 'CFN']], ui.stk.co)}</div>
+      <div class="grid g21">
+        <div class="rv card"><div class="ct" id="stkTitle"></div><div class="cbox"><canvas id="stk_c"></canvas></div></div>
+        <div class="rv card mag"><div class="ct"><b style="color:var(--mag)">Komposisi</b> nilai stok</div><div class="cbox sm"><canvas id="stk_d"></canvas></div></div>
+      </div></div>`;
+  },
+  enter: root => drawStk(root),
+  toggle: (root, k, v) => { ui.stk[k] = v; drawStk(root); },
+});
+function drawStk(root) {
+  const co = ui.stk.co, t = stkTotals();
+  const rows = M.stock.items.map(i => ({ k: i.kode, d: i.deskripsi, v: stkVal(i, co), u: stkUnit(i, co) })).filter(r => r.v > 0).sort((a, b) => b.v - a.v).slice(0, 10);
+  $$('.tg[data-key=co] button', root).forEach(b => b.classList.toggle('on', b.dataset.v === co));
+  $('#stkTitle', root).innerHTML = `<b>Top 10 Kode Barang</b> nilai stok ${co === 'all' ? 'MKI + CFN' : co.toUpperCase()}`;
+  killCharts(root);
+  mk(root, 'stk_c', { type: 'bar', data: { labels: rows.map(r => r.k), datasets: [{ data: rows.map(r => r.v), backgroundColor: gradH(C.cy, 'rgba(122,105,245,.6)'), borderRadius: 5, barPercentage: .78 }] },
+    options: { indexAxis: 'y', layout: { padding: { right: 125 } }, plugins: { legend: { display: false }, valueLabels: { fmt: fRp }, tooltip: { callbacks: { title: c => rows[c[0].dataIndex].k, label: c => ` ${fRp(rows[c.dataIndex].v)} • ${fInt(rows[c.dataIndex].u)} unit`, footer: c => rows[c[0].dataIndex].d } } }, scales: { x: { ...gridY, ticks: { display: false } }, y: noGrid } } });
+  mk(root, 'stk_d', { type: 'doughnut', data: { labels: ['MKI', 'CFN'], datasets: [{ data: [t.mki, t.cfn], backgroundColor: [C.cy, C.mg], borderWidth: 3, borderColor: '#fff', hoverOffset: 6 }] },
+    options: { cutout: '64%', plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => ` ${c.label}: ${fRp(c.parsed)} (${fPct(t.all > 0 ? c.parsed / t.all * 100 : 0)})` } } } } });
 }
 
 /* 08 — LOGISTIK */
