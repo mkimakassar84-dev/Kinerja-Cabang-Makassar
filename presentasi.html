@@ -197,6 +197,18 @@ a{color:var(--cyan)}
 .bah{display:grid;grid-template-columns:1fr 1fr;gap:26px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .bar2{display:grid;grid-template-columns:1fr 14px 1fr;gap:6px;align-items:start;font-size:13.5px;line-height:1.5}
 .bar2 span:first-child{color:var(--soft)}.bar2 span:last-child{color:var(--ink);font-weight:600}.bar2 i{font-style:normal;color:var(--cyan);text-align:center}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.g5{grid-template-columns:minmax(0,1fr)}}
+.ptx.xs{font-size:12.8px;line-height:1.5}
+.ini{padding:clamp(10px,1.2vw,15px)}.ini .ph{font-size:14.5px;margin-bottom:6px}
+.gantt{display:grid;grid-template-columns:170px repeat(12,minmax(0,1fr));gap:6px 3px;align-items:center;overflow-x:auto;min-width:0}
+.gm{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-align:center}
+.gl{font-size:13px;font-weight:600;color:var(--ink)}
+.gb{font-size:10.5px;line-height:1.2;padding:7px 4px;border-radius:7px;text-align:center;color:#fff;background:var(--cyan);font-weight:600;overflow:hidden;grid-row:auto}
+.gb.c{background:var(--mag)}.gb.m{background:#0aa874}.gb.l{background:rgba(59,123,240,.15);color:var(--ink);font-weight:500}
+@media(max-width:800px){.gantt{min-width:640px}}
 /* ---------- Peta ---------- */
 .map-wrap{position:relative;min-height:120px}
 .map-wrap svg{display:block;width:100%;height:auto}
@@ -1123,6 +1135,94 @@ function drawPilar2(root) {
     { type: 'bar', data: m.map(x => +x.pct.toFixed(1)), backgroundColor: m.map(x => !x.done ? 'rgba(122,105,245,.28)' : x.pct >= 80 ? 'rgba(59,123,240,.85)' : 'rgba(201,70,138,.75)'), borderRadius: 6, order: 2, maxBarThickness: 44 },
     { type: 'line', label: 'Ambang reward 80%', data: m.map(() => 80), borderColor: C.am, backgroundColor: C.am, borderWidth: 2, borderDash: [6, 5], pointRadius: 0, order: 1 },
   ] }, options: { layout: { padding: { top: 18 } }, plugins: { legend: { display: false }, valueLabels: { fmt: v => fDec(v, 0) + '%' }, tooltip: { callbacks: { title: c => m[c[0].dataIndex].l + (m[c[0].dataIndex].done ? '' : ' (berjalan)'), label: c => c.datasetIndex === 0 ? ` ${fPct(c.parsed.y)} • ${fRp(m[c.dataIndex].v)}` : ' Ambang reward 80%', footer: c => c[0].datasetIndex === 0 ? 'Target ' + fRp(m[c[0].dataIndex].t) : '' } } }, scales: { x: noGrid, y: { ...gridY, beginAtZero: true, ticks: { callback: v => v + '%' } } } } });
+}
+
+/* 15-17 — BUSINESS PLAN 2027 */
+const BP = {
+  target: 18150000000, base: 17102266190,
+  mt: [1998, 1804, 1198, 1809, 1739, 1248, 1437, 1408, 1071, 1487, 1252, 1699],
+  s1: 9796, s2: 8354,
+};
+SLIDES.push({
+  title: 'Business Plan 2027: Target',
+  html: () => {
+    const m = pilarMonths().filter(x => x.done), rv = m.reduce((a, x) => a + x.v, 0), tg = m.reduce((a, x) => a + x.t, 0);
+    const up = (BP.target / BP.base - 1) * 100;
+    return `<div class="wrap">
+    ${head('15', 'Business Plan 2027', 'Target 2027: ' + fRp(BP.target), 'Naik ' + fDec(up, 1) + '% dari target 2026 dan dibagi mengikuti pola musiman penjualan bulanan cabang.')}
+    <div class="grid g4">
+      ${kpi('Target 2027 (usulan)', fRp(BP.target), 'rata-rata ' + fRp(BP.target / 12) + ' per bulan')}
+      ${kpi('Dibanding Target 2026', '+' + fDec(up, 1) + '%', 'target 2026 ' + fRp(BP.base) + ' · naik ' + fRp(BP.target - BP.base), 'mag', 'mg')}
+      ${kpi('Semester I / II', fDec(BP.s1 / 1000, 2) + ' / ' + fDec(BP.s2 / 1000, 2) + ' M', 'Semester II jadi ruang pemulihan harga')}
+      ${kpi('Capaian 2026 s/d Bulan Lalu', fPct(tg > 0 ? rv / tg * 100 : 0), fRp(rv) + ' dari target ' + fRp(tg), 'mag', 'mg')}
+    </div>
+    <div class="grid g21">
+      <div class="rv card"><div class="ct"><b>Target bulanan 2027</b> dibanding revenue 2026 (Rp miliar)</div><div class="cbox sm"><canvas id="bp_c"></canvas></div></div>
+      <div class="rv card mag"><div class="ct"><b style="color:var(--mag)">Logika &amp; Syarat Target</b></div>
+        <ul class="pbul">
+          <li><span><b>Kenaikan moderat:</b> hanya Rp1,05 M dari target 2026, sebanding dengan kelebihan capaian tahun ini.</span></li>
+          <li><span><b>Kecepatan yang dibutuhkan:</b> ±Rp1,51 M per bulan, naik ±24% dari kecepatan Jul–Nov 2026 (±Rp1,22 M).</span></li>
+          <li><span><b>Bersyarat</b> pada inisiatif 1, 2, 3, dan 10 serta keputusan harga yang cepat dari Kantor Pusat.</span></li>
+          <li><span><b>Tinjau Juni 2027:</b> bila Semester I di bawah Rp9,3 M, target setahun disesuaikan.</span></li>
+        </ul>
+        <div class="ptx sm" style="margin-top:10px">Kuartal (jt): <b>5.000 · 4.796 · 3.916 · 4.438</b></div></div>
+    </div></div>`;
+  },
+  enter: root => drawBp(root),
+});
+SLIDES.push({
+  title: 'Business Plan 2027: 10 Inisiatif',
+  html: () => {
+    const I = [
+      ['Tiering Harga', 'Distributor, agen, dan reseller wajib punya diskon khusus bertingkat (usulan 5–15%) berdasarkan komitmen volume.'],
+      ['Potongan Cash 3%', 'Harga cash dapat potongan tambahan 3% dari harga kredit. Piutang &gt; 60 hari kini 51,6% (Rp658 jt). Biaya Rp109–218 jt/tahun.'],
+      ['Konsistensi Harga', 'Harga berubah 4 kali di 2026 (Mar, Mei, Agu, Okt). Usulan: kalender harga maks. 2× setahun, pengumuman 7 hari, masa transisi.'],
+      ['Diversifikasi Produk', 'Kabel 1 core 34,2% sales. Target porsi di luar 1 core ≥ 70%, produk pendukung FTTX, habiskan stok tidak bergerak Rp708,6 jt.'],
+      ['Instagram &amp; TikTok', 'Soft selling 3–4 konten per minggu, satu penanggung jawab. Sasaran reaktivasi 596 customer yang lama tidak belanja.'],
+      ['Less Birokrasi', 'Jalur cepat cabang ke HO: harga khusus, rekomendasi program, keputusan operasional. Usulan jawaban 1 / 3 / 2 hari kerja.'],
+      ['Insentif Tim Rp1 Juta', 'Makan bersama di luar insentif perorangan saat revenue bulanan ≥ 80% target. Maks. Rp12 jt/tahun (±0,066% target).'],
+      ['Jalur Langit', 'Shalat dhuha di kantor dan CSR panti asuhan setiap 6 bulan (usulan Juni dan Desember). Biaya sangat rendah.'],
+      ['Corporate Project', 'Pipeline proyek operator, kontraktor, dan instansi. Usulan kontribusi 10% target (±Rp1,8 M), harga proyek diputuskan cepat.'],
+      ['Program Cabang Bulanan', 'Diajukan setelah tanggal 25 untuk bulan berikutnya. Dasar: kalender momen (Lebaran, HUT RI, 10.10, HUT Sulsel).'],
+    ];
+    return `<div class="wrap">
+    ${head('16', 'Business Plan 2027', '10 Inisiatif Pencapaian Target', 'Harga, kas, pasar, dan organisasi: tiap inisiatif punya sasaran terukur dan kebutuhan keputusan yang jelas.')}
+    <div class="grid g5">${I.map((x, k) => `<div class="rv card ${[1, 4, 6, 8].includes(k) ? 'mag' : ''} ini"><div class="pnum">${String(k + 1).padStart(2, '0')}</div><div class="ph">${x[0]}</div><div class="ptx xs">${x[1]}</div></div>`).join('')}</div>
+    <div class="rv hint">Angka bertanda usulan perlu disepakati dengan Kantor Pusat · rincian argumen ada di dokumen Business Plan 2027</div></div>`;
+  },
+});
+SLIDES.push({
+  title: 'Business Plan 2027: Jadwal',
+  html: () => {
+    const mo = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    let gr = 1;
+    const bar = (a, b, t, c) => `<div class="gb ${c || ''}" style="grid-column:${a + 1}/${b + 2};grid-row:${gr}">${t}</div>`;
+    const row = (lbl, bars) => { gr++; return `<div class="gl" style="grid-row:${gr}">${lbl}</div>${bars()}`; };
+    return `<div class="wrap">
+    ${head('17', 'Business Plan 2027', 'Jadwal Kegiatan 2027', 'Lima kegiatan besar ditambah program cabang bulanan, tersebar sepanjang tahun.')}
+    <div class="rv card"><div class="gantt">
+      <div class="gl"></div>${mo.map(x => `<div class="gm">${x}</div>`).join('')}
+      ${row('Expo &amp; Fun Run APJII', () => bar(1, 1, '31 Jan–2 Feb', 'c'))}
+      ${row('Buka Puasa Bersama', () => bar(2, 2, '19 Feb', 'c'))}
+      ${row('Roadshow / SPD', () => bar(4, 4, 'Sulbar') + bar(5, 5, 'Kendari/Kolaka') + bar(7, 7, 'Palu') + bar(9, 9, 'Gorontalo') + bar(11, 11, 'Ambon'))}
+      ${row('Pelatihan FTTX (gratis)', () => bar(6, 6, 'Juni', 'm'))}
+      ${row('Meeting Mid-Semester', () => bar(6, 6, 'Juni', 'm'))}
+      ${row('Program Cabang', () => bar(1, 12, 'Diajukan setelah tgl 25 untuk bulan berikutnya', 'l'))}
+    </div></div>
+    <div class="grid g3">
+      <div class="rv card"><div class="ph">Roadshow / SPD</div><div class="ptx xs">Gorontalo, Ambon, Kendari/Kolaka, Palu, dan Sulbar (April–Desember). Urutan kota adalah usulan. Lima provinsi ini baru menyumbang 28% invoice, sementara Sulsel 66%.</div></div>
+      <div class="rv card mag"><div class="ph">Pelatihan FTTX Gratis &amp; Meeting Mid-Semester</div><div class="ptx xs">Juni 2027. Pelatihan menjadi pintu masuk komunitas pemasang dan proyek. Mid-Semester meninjau target Semester II dan inisiatif.</div></div>
+      <div class="rv card"><div class="ph">Expo, Fun Run &amp; Buka Puasa</div><div class="ptx xs">Expo dan Fun Run APJII 31 Januari–2 Februari membuka tahun. Buka puasa bersama 19 Februari menjaga hubungan dengan mitra dan tim.</div></div>
+    </div></div>`;
+  },
+});
+function drawBp(root) {
+  killCharts(root);
+  const rv = M.yoyComparison.months.map(x => x.monthIdx < D.aIdx ? +(x.rev2026 / 1e6).toFixed(0) : null);
+  mk(root, 'bp_c', { data: { labels: MONTH_NAMES_SHORT_ID.slice(0, 12), datasets: [
+    { type: 'bar', label: 'Target 2027', data: BP.mt, backgroundColor: BP.mt.map((_, i) => i < 6 ? 'rgba(59,123,240,.85)' : 'rgba(10,168,116,.8)'), borderRadius: 6, order: 2, maxBarThickness: 44 },
+    { type: 'line', label: 'Revenue 2026', data: rv, borderColor: C.mag || '#c9468a', backgroundColor: C.mag || '#c9468a', borderWidth: 2, borderDash: [5, 4], pointRadius: 3, spanGaps: false, order: 1 },
+  ] }, options: { layout: { padding: { top: 18 } }, plugins: { legend: { display: true, position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }, valueLabels: { fmt: v => fDec(v / 1000, 2), ds: 0 }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fRp(c.parsed.y * 1e6)}` } } }, scales: { x: noGrid, y: { ...gridY, beginAtZero: true, ticks: { callback: v => fDec(v / 1000, 1) } } } } });
 }
 
 /* 12 — PENUTUP */
