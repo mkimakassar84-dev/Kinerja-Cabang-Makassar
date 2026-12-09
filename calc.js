@@ -1177,6 +1177,8 @@ function computeKpiPersonelMetrics(rows, dinasRows) {
     const person = toStr(r['PersonSheet']);
     const ym = toStr(r['YearMonth']);
     if (!ym) return;
+    // Abaikan baris bulan rusak (mis. 'K2027.0-12') dan bulan di luar tahun dashboard ini.
+    if (!/^K\d{4}-\d{2}$/.test(ym) || ym.slice(1, 5) !== String(CURRENT_YEAR)) return;
     if (KPI_PERSONEL_LIST.indexOf(person) === -1 && person !== 'MAKASSAR') return;
     if (!byPersonMonth[person]) byPersonMonth[person] = {};
     byPersonMonth[person][ym] = r;
@@ -1335,7 +1337,7 @@ function computeKpiPersonelMetrics(rows, dinasRows) {
   const byMonth = {};
   months.forEach(ym => { byMonth[ym] = computeForMonth(ym); });
 
-  const current = latestMonth ? byMonth[latestMonth] : { people: [], avgPercent: 0, totalJamTeam: 0, best: null, yearMonth: null };
+  const current = (latestMonth && byMonth[latestMonth]) ? byMonth[latestMonth] : { people: [], avgPercent: 0, totalJamTeam: 0, best: null, yearMonth: null };
 
   return {
     months,
